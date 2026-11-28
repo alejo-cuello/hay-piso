@@ -322,7 +322,7 @@ document.addEventListener('keydown', (e) => {
 
 function bienvenida() {
   panel.mensaje({ de: 'ia', titulo: 'Semana del 28 de agosto de 2025' }).texto(
-    `Soy la IA del acopio. Esta es una semana real: el temporal del 30 y 31 de agosto de 2025 alrededor de Arteaga, con la lluvia y los pronósticos de esos días.\n\nHay ${t(control.contadores.total)} en ${mundo.lotes.length} lotes y ${mundo.flota.length} camiones. Los colores del mapa salen de reglas fijas; yo leo ese estado, aviso y opero el plan.\n\nTocá "Siguiente evento" o la flecha derecha para recorrer la semana. En cualquier momento podés tocar un camino del mapa: te muestro cuántos milímetros de agua retiene y por qué está de ese color. También podés tocar un lote, saltar a otra hora en la franja de abajo, o pedirme algo acá.`,
+    `Soy Silo. Esta es una semana real: el temporal del 30 y 31 de agosto de 2025 alrededor de Arteaga, con la lluvia y los pronósticos de esos días.\n\nHay ${t(control.contadores.total)} en ${mundo.lotes.length} lotes y ${mundo.flota.length} camiones. Los colores del mapa salen de reglas fijas; yo leo ese estado, aviso y opero el plan.\n\nTocá "Siguiente evento" o la flecha derecha para recorrer la semana. En cualquier momento podés tocar un camino del mapa: te muestro cuántos milímetros de agua retiene y por qué está de ese color. También podés tocar un lote, saltar a otra hora en la franja de abajo, o pedirme algo acá.`,
   );
 }
 

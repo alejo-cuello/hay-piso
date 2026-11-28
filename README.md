@@ -41,7 +41,7 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
 - Tocá cualquier camino del mapa para ver su ficha: cuánta agua retiene, sus umbrales, la curva de la semana y por qué está de ese color.
 - El panel de la derecha acepta preguntas, por ejemplo "¿Qué saco primero?" o "Mandá el camión 3 por otro lado".
 - **Hoy** muestra el mapa de la fecha actual con el pronóstico en vivo de Open-Meteo.
-- La ventana de la IA arranca abierta. Se cierra con la cruz o con Escape y queda el botón flotante **IA del acopio**, que cuenta los mensajes sin leer.
+- La ventana de la IA arranca abierta. Se cierra con la cruz o con Escape y queda el botón flotante **Silo**, que cuenta los mensajes sin leer.
 - El resto de los bloques, menos el mapa, arrancan cerrados y se abren con su botón de flecha. La columna de teléfonos queda como una tira angosta que cuenta los mensajes nuevos, y cada navegador recuerda lo que se abrió. La ventana de la IA y los bloques cerrados se abren solos cuando la IA espera una respuesta ahí.
 
 ## Pruebas

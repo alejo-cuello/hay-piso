@@ -50,8 +50,8 @@ export class Desplegables {
       { clave: 'productores', nombre: 'el teléfono de los productores', sentido: 'arriba', padre: 'chats', pide: () => !!$('.wa-respuestas', productor), observar: [productor] },
       { clave: 'franja', nombre: 'la franja de la semana', sentido: 'abajo', lugar: (el) => ({ padre: $('.franja-lado', el), antes: $('.franja-dias', el) }), etiqueta: 'Hoy y los días siguientes: lluvia y color de los caminos' },
       {
-        clave: 'ia', nombre: 'el panel de la IA', lugar: (el) => ({ padre: $('header', el) }),
-        flotante: 'IA del acopio', recordar: false, abierto: true, contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
+        clave: 'ia', nombre: 'el chat de Silo', lugar: (el) => ({ padre: $('header', el) }),
+        flotante: 'Silo', recordar: false, abierto: true, contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
       },
       { clave: 'momento', nombre: 'el cartel del momento', sentido: 'derecha', chico: true, redibuja: true },
       { clave: 'rutas', nombre: 'la referencia de las rutas', sentido: 'derecha', chico: true, etiqueta: 'Rutas' },

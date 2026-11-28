@@ -502,7 +502,7 @@ body.plegado-franja { --fila-franja: 36px; }
 /* ---- Floating button of the AI */
 .flotante-ia {
   position: fixed; right: 16px; bottom: calc(var(--fila-franja, 104px) + 92px); z-index: 20;
-  display: flex; align-items: center; gap: 11px; padding: 9px 20px 9px 9px; border-radius: 999px; text-align: left;
+  width: 117px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 26px; text-align: center;
   background: linear-gradient(135deg, #5df0b4, #35c98b 55%, #23b3c9); color: #04150d; border: 2px solid #c9ffe6;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 26px rgba(53, 201, 139, 0.65);
   animation: flotar-ia 3s ease-in-out infinite;
@@ -517,7 +517,7 @@ body.plegado-franja { --fila-franja: 36px; }
 .flotante-ia:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .flotante-icono { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #04150d; color: #5df0b4; flex: none; }
 .flotante-icono svg { width: 26px; height: 26px; fill: currentColor; animation: destello-ia 3s ease-in-out infinite; }
-.flotante-texto { display: grid; line-height: 1.2; white-space: nowrap; }
+.flotante-texto { display: grid; gap: 2px; line-height: 1.2; text-wrap: balance; }
 .flotante-texto b { font-size: 16px; }
 .flotante-texto small { font-size: 11.5px; font-weight: 600; opacity: 0.8; }
 .flotante-ia .riel-aviso {
@@ -528,7 +528,7 @@ body.plegado-franja { --fila-franja: 36px; }
 .flotante-ia.con-aviso .flotante-icono { animation: sacudir-ia 2.4s ease-in-out infinite; }
 body:not(.plegado-ia) .flotante-ia { display: none; }
 @keyframes flotar-ia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes onda-ia { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.22, 1.55); } }
+@keyframes onda-ia { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
 @keyframes destello-ia { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.15) rotate(18deg); } }
 @keyframes sacudir-ia { 0%, 70%, 100% { transform: rotate(0deg); } 74%, 82%, 90% { transform: rotate(-16deg); } 78%, 86% { transform: rotate(16deg); } }
 
