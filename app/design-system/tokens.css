@@ -1,0 +1,76 @@
+/* ¿Hay piso? — generated from tokens.json */
+
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url("fonts/ArchivoNarrow-Variable.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chivo Mono"; src: url("fonts/ChivoMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root, [data-theme="noche"] {
+  color-scheme: dark;
+  --suelo: #12100d;
+  --suelo-1: #1a1714;
+  --suelo-2: #231f1b;
+  --suelo-3: #2e2924;
+  --hundido: #0b0a08;
+  --huella: rgba(244,238,226,0.09);
+  --huella-fuerte: rgba(244,238,226,0.17);
+  --huella-papel: rgba(26,22,18,0.14);
+  --borde-control: #7a7064;
+  --tinta: #f4eee2;
+  --tinta-2: #c4baaa;
+  --tinta-3: #9a9082;
+  --tinta-4: #675f54;
+  --firme: #22c497;
+  --dudoso: #f5b82e;
+  --cortado: #f25744;
+  --firme-fondo: #0f2a22;
+  --dudoso-fondo: #2e230c;
+  --cortado-fondo: #33150f;
+  --lluvia: #6db7ea;
+  --agua: #3b7fb0;
+  --papel: #f1eadc;
+  --sobre-papel: #1a1612;
+  --sobre-papel-2: #5c5347;
+  --asfalto: #e4ddd0;
+  --calle: #6a6156;
+  --sombra-flotante: 0 0 0 1px rgba(244,238,226,0.10), 0 12px 32px rgba(0,0,0,0.55);
+}
+
+:root {
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-12: 48px;
+  --radio-chico: 6px;
+  --radio-medio: 10px;
+  --radio-grande: 16px;
+  --radio-pastilla: 999px;
+  --trazo-firme: none;
+  --trazo-dudoso: 8 5;
+  --trazo-cortado: 0.1 8;
+  --font-texto: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-rotulo: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  --font-dato: "Chivo Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Titulares */
+.display { font-family: var(--font-texto); font-size: 44px; line-height: 44px; font-weight: 800; letter-spacing: -0.03em; }
+.titulo-1 { font-family: var(--font-texto); font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; }
+.titulo-2 { font-family: var(--font-texto); font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; }
+.titulo-3 { font-family: var(--font-texto); font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Texto */
+.cuerpo { font-family: var(--font-texto); font-size: 14px; line-height: 21px; font-weight: 400; }
+.cuerpo-fuerte { font-family: var(--font-texto); font-size: 14px; line-height: 21px; font-weight: 600; }
+.apoyo { font-family: var(--font-texto); font-size: 12px; line-height: 16px; font-weight: 400; }
+
+/* Rótulos */
+.rotulo { font-family: var(--font-rotulo); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; }
+.cartel { font-family: var(--font-rotulo); font-size: 12px; line-height: 12px; font-weight: 700; letter-spacing: 0.03em; }
+
+/* Datos */
+.dato-heroe { font-family: var(--font-dato); font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.dato { font-family: var(--font-dato); font-size: 14px; line-height: 21px; font-weight: 500; }
+.dato-chico { font-family: var(--font-dato); font-size: 12px; line-height: 16px; font-weight: 500; }

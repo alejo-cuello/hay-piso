@@ -78,6 +78,7 @@ tests/              Pruebas del motor
 - **Caminos, cursos de agua y pueblos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), bajo la licencia [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Incluye `data/tramos.geojson`, `data/agua.geojson`, `data/localidades.json` y lo que derivan de ellos, más `data/raw/red.json` y `data/raw/localidades.json`. Las distancias de referencia de `data/raw/osrm-*.json` salen del servidor de demostración de [OSRM](https://project-osrm.org/), que usa datos de OpenStreetMap.
 - **Lluvia, humedad del suelo, pronósticos y elevación:** [Open-Meteo](https://open-meteo.com/), bajo la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Incluye `data/clima.json`, `data/pronosticos.json` y los archivos de clima, corridas, elevación y pronóstico en `data/raw/`.
 - **Imagen satelital** (`app/satelite/`): [EOxCloudless](https://cloudless.eox.at) de EOX IT Services GmbH (contiene datos Copernicus Sentinel 2016 modificados), bajo la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Es la capa de 2016; se arma con `node scripts/10-satelite.mjs`.
+- **Tipografías** (`app/design-system/fonts/`): Archivo, Archivo Narrow y Chivo Mono, de Omnibus-Type, bajo la licencia SIL Open Font License 1.1. El texto de cada una está en la misma carpeta (`OFL-*.txt`).
 - **Acopio, lotes, productores y camiones:** ficticios.
 - **MapLibre GL JS** (`app/vendor/`): licencia BSD-3-Clause.
 
