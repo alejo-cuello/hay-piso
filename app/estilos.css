@@ -498,7 +498,7 @@ body.plegado-franja { --fila-franja: 36px; }
 .fondo-mapa[aria-busy="true"] .fondo-botones { opacity: 0.7; }
 .fondo-nota { margin: 0; padding: 4px 9px; border-radius: 8px; background: color-mix(in srgb, var(--suelo) 88%, transparent); font-size: 10.5px; line-height: 1.35; color: var(--tinta-2); pointer-events: auto; }
 .fondo-nota[hidden] { display: none; }
-.fondo-nota a { color: var(--azul); }
+.creditos a { color: var(--azul); pointer-events: auto; }
 .fondo-nota.error { color: #ffd5dc; border: 1px solid var(--rojo); }
 /* Over the picture, the small texts on the map need a stronger halo. */
 body.con-satelite .pueblo { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000; }

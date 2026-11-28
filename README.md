@@ -45,7 +45,7 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
 - Tocá cualquier camino del mapa para ver su ficha: cuánta agua retiene, sus umbrales, la curva de la semana y por qué está de ese color.
 - El panel de la derecha acepta preguntas, por ejemplo "¿Qué saco primero?" o "Mandá el camión 3 por otro lado".
 - La app abre con la vista satelital y 5 km a la redonda de Arteaga. Cuando la semana avanza, la cámara muestra toda la zona y encuadra cada evento. Los lotes quedan fuera de la vista inicial (el más cercano está a unos 6 km).
-- Arriba a la izquierda del mapa, **Mapa / Satélite** cambia el fondo. Arranca siempre en satélite. La imagen satelital es un mosaico fijo de 2016: sirve para ubicarse, no muestra el estado de los caminos.
+- Arriba a la izquierda del mapa, **Mapa / Satélite** cambia el fondo. Arranca siempre en satélite. La imagen satelital es un mosaico fijo de 2016: sirve para ubicarse, no muestra el estado de los caminos. Su atribución está en **Fuentes**, abajo a la izquierda del mapa.
 - **Hoy** muestra el mapa de la fecha actual con el pronóstico en vivo de Open-Meteo.
 - El chat de Silo arranca cerrado: se abre con el botón flotante **Gestión**, que cuenta los mensajes sin leer, y se cierra con la cruz o con Escape.
 - La columna de WhatsApp, a la izquierda, arranca abierta con sus dos teléfonos. La franja de abajo y los bloques chicos arrancan cerrados y se abren con su botón de flecha. Los teléfonos, la franja y el chat vuelven a su estado inicial en cada carga. El chat y los bloques cerrados se abren solos cuando la IA espera una respuesta ahí.

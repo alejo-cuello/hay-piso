@@ -48,7 +48,8 @@ function crearCapas(map, tierra) {
 // Wires the "Mapa / Satélite" switch. It always starts on the satellite picture and the choice is not saved.
 export function selectorFondo(caja, mapa, filtroTierra) {
   const botones = [...caja.querySelectorAll('[data-fondo]')];
-  const credito = caja.querySelector('[data-credito-satelite]');
+  // The attribution the licence asks for lives with the other sources ("Fuentes"), shown only with the picture.
+  const credito = document.querySelector('[data-credito-satelite]');
   const aviso = caja.querySelector('[data-aviso-satelite]');
   let quiere = 'satelite';
   let carga = null; // promise of the layers, once requested
