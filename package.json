@@ -1,0 +1,16 @@
+{
+  "name": "hay-piso",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "¿Hay piso? — reference app and data pipeline",
+  "scripts": {
+    "datos": "node scripts/01-red.mjs && node scripts/02-agua.mjs && node scripts/03-clima.mjs && node scripts/04-semaforo.mjs && node scripts/05-lotes.mjs && node scripts/06-plan.mjs",
+    "referencia": "node scripts/00-referencia.mjs",
+    "test": "node --test",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

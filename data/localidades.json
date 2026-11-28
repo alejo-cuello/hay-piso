@@ -1,0 +1,103 @@
+{
+  "fuente": "OpenStreetMap via Overpass (ODbL)",
+  "localidades": [
+    {
+      "nombre": "Arteaga",
+      "tipo": "village",
+      "lon": -61.7922,
+      "lat": -33.08992,
+      "km": 0
+    },
+    {
+      "nombre": "San José de la Esquina",
+      "tipo": "village",
+      "lon": -61.70266,
+      "lat": -33.11222,
+      "km": 8.7
+    },
+    {
+      "nombre": "Cruz Alta",
+      "tipo": "village",
+      "lon": -61.81286,
+      "lat": -33.00704,
+      "km": 9.4
+    },
+    {
+      "nombre": "Los Nogales",
+      "tipo": "village",
+      "lon": -61.60687,
+      "lat": -33.14235,
+      "km": 18.2
+    },
+    {
+      "nombre": "San Ricardo",
+      "tipo": "hamlet",
+      "lon": -61.60156,
+      "lat": -33.03021,
+      "km": 19
+    },
+    {
+      "nombre": "Las Cuatro Esquinas",
+      "tipo": "hamlet",
+      "lon": -61.89388,
+      "lat": -33.26006,
+      "km": 21.2
+    },
+    {
+      "nombre": "Hansen",
+      "tipo": "hamlet",
+      "lon": -61.70617,
+      "lat": -33.26717,
+      "km": 21.3
+    },
+    {
+      "nombre": "Los Surgentes",
+      "tipo": "village",
+      "lon": -62.02186,
+      "lat": -32.98512,
+      "km": 24.4
+    },
+    {
+      "nombre": "Colonia Veinticinco",
+      "tipo": "hamlet",
+      "lon": -61.95003,
+      "lat": -32.88741,
+      "km": 26.9
+    },
+    {
+      "nombre": "Villa Eloísa",
+      "tipo": "village",
+      "lon": -61.54621,
+      "lat": -32.96234,
+      "km": 27
+    },
+    {
+      "nombre": "Camilo Aldao",
+      "tipo": "village",
+      "lon": -62.09431,
+      "lat": -33.12797,
+      "km": 28.5
+    },
+    {
+      "nombre": "Berabevú",
+      "tipo": "village",
+      "lon": -61.86214,
+      "lat": -33.34082,
+      "km": 28.6
+    },
+    {
+      "nombre": "Arequito",
+      "tipo": "village",
+      "lon": -61.46983,
+      "lat": -33.14487,
+      "km": 30.6
+    },
+    {
+      "nombre": "Los Quirquinchos",
+      "tipo": "village",
+      "lon": -61.71211,
+      "lat": -33.37912,
+      "km": 33
+    }
+  ]
+}

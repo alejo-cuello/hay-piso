@@ -1,0 +1,204 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-26T03:36:26Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 198399733,
+  "lat": -33.1423474,
+  "lon": -61.6068707,
+  "tags": {
+    "name": "Los Nogales",
+    "place": "village",
+    "population": "152",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q2835746",
+    "wikipedia": "es:Los Nogales (Santa Fe)"
+  }
+},
+{
+  "type": "node",
+  "id": 198400050,
+  "lat": -33.3791194,
+  "lon": -61.7121111,
+  "tags": {
+    "name": "Los Quirquinchos",
+    "place": "village",
+    "population": "2462",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q9024145",
+    "wikipedia": "es:Los Quirquinchos"
+  }
+},
+{
+  "type": "node",
+  "id": 198400354,
+  "lat": -32.9851183,
+  "lon": -62.0218636,
+  "tags": {
+    "name": "Los Surgentes",
+    "place": "village",
+    "population": "4200",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q5487799",
+    "wikipedia": "es:Los Surgentes"
+  }
+},
+{
+  "type": "node",
+  "id": 198421334,
+  "lat": -33.1122156,
+  "lon": -61.7026628,
+  "tags": {
+    "name": "San José de la Esquina",
+    "place": "village",
+    "population": "7072",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q2029581",
+    "wikipedia": "es:San José de la Esquina"
+  }
+},
+{
+  "type": "node",
+  "id": 198423079,
+  "lat": -33.0302148,
+  "lon": -61.6015631,
+  "tags": {
+    "name": "San Ricardo",
+    "place": "hamlet",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip"
+  }
+},
+{
+  "type": "node",
+  "id": 198434206,
+  "lat": -32.9623404,
+  "lon": -61.5462137,
+  "tags": {
+    "name": "Villa Eloísa",
+    "place": "village",
+    "population": "3144",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q10751050",
+    "wikipedia": "es:Villa Eloísa"
+  }
+},
+{
+  "type": "node",
+  "id": 198439394,
+  "lat": -33.1448719,
+  "lon": -61.4698345,
+  "tags": {
+    "addr:postcode": "S2183",
+    "contact:website": "http://www.comunaarequito.gov.ar",
+    "name": "Arequito",
+    "place": "village",
+    "population": "6472",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q2426069",
+    "wikipedia": "es:Arequito"
+  }
+},
+{
+  "type": "node",
+  "id": 198439610,
+  "lat": -33.0899170,
+  "lon": -61.7922017,
+  "tags": {
+    "name": "Arteaga",
+    "place": "village",
+    "population": "3089",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q2756750",
+    "wikipedia": "es:Arteaga (Santa Fe)"
+  }
+},
+{
+  "type": "node",
+  "id": 198440785,
+  "lat": -33.3408224,
+  "lon": -61.8621362,
+  "tags": {
+    "name": "Berabevú",
+    "place": "village",
+    "population": "2225",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q1946782",
+    "wikipedia": "es:Berabevú"
+  }
+},
+{
+  "type": "node",
+  "id": 198441509,
+  "lat": -33.1279702,
+  "lon": -62.0943082,
+  "tags": {
+    "name": "Camilo Aldao",
+    "place": "village",
+    "population": "5197",
+    "source_ref": "http://geoengine.nga.mil/ftpdir/archive/vpf_data/v0soa.tar.gz",
+    "website": "http://camiloaldaoweb.com.ar",
+    "wikidata": "Q2128078",
+    "wikipedia": "es:Camilo Aldao"
+  }
+},
+{
+  "type": "node",
+  "id": 198445568,
+  "lat": -32.8874111,
+  "lon": -61.9500309,
+  "tags": {
+    "name": "Colonia Veinticinco",
+    "place": "hamlet",
+    "population": "17",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q5777889",
+    "wikipedia": "es:Colonia Veinticinco"
+  }
+},
+{
+  "type": "node",
+  "id": 198446615,
+  "lat": -33.0070417,
+  "lon": -61.8128647,
+  "tags": {
+    "name": "Cruz Alta",
+    "place": "village",
+    "population": "7200",
+    "postal_code": "2189",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q2418595",
+    "wikipedia": "es:Cruz Alta (Córdoba)"
+  }
+},
+{
+  "type": "node",
+  "id": 198452139,
+  "lat": -33.2671694,
+  "lon": -61.7061652,
+  "tags": {
+    "name": "Hansen",
+    "place": "hamlet",
+    "source_ref": "http://earth-info.nga.mil/gns/html/cntyfile/ar.zip",
+    "wikidata": "Q5777765",
+    "wikipedia": "es:Colonia Hansen"
+  }
+},
+{
+  "type": "node",
+  "id": 9236205753,
+  "lat": -33.2600599,
+  "lon": -61.8938828,
+  "tags": {
+    "name": "Las Cuatro Esquinas",
+    "place": "hamlet"
+  }
+}
+
+  ]
+}

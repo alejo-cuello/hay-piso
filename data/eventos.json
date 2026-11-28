@@ -1,0 +1,765 @@
+{
+  "descripcion": "Moments of the simulated week with their simulated hour (index into data/clima.json hours), and the result of the two scenarios.",
+  "semana": {
+    "desde": "2025-08-28T00:00",
+    "hasta": "2025-09-04T23:00",
+    "horas": 192
+  },
+  "lluvia": {
+    "empieza": "2025-08-30T11:00",
+    "termina": "2025-09-01T00:00"
+  },
+  "momentos": [
+    {
+      "id": "alerta",
+      "h": 8,
+      "pausa": true,
+      "parada": 1,
+      "dia": "Jueves 28",
+      "titulo": "Viene lluvia",
+      "que_pasa": "Todo verde. La IA avisa que viene lluvia y propone adelantar lotes.",
+      "decision": "aprobar_plan",
+      "hora": "2025-08-28T08:00"
+    },
+    {
+      "id": "avisos",
+      "h": 31,
+      "pausa": true,
+      "parada": 2,
+      "dia": "Viernes 29",
+      "titulo": "Camiones en ruta",
+      "que_pasa": "Se pintan las rutas de los camiones y bajan las toneladas en riesgo. La IA manda los avisos.",
+      "hora": "2025-08-29T07:00"
+    },
+    {
+      "id": "replan",
+      "h": 59,
+      "pausa": false,
+      "dia": "Sábado 30",
+      "titulo": "La lluvia llegó antes",
+      "que_pasa": "Empieza a llover un día antes de lo fuerte del pronóstico. La IA replanifica sola.",
+      "hora": "2025-08-30T11:00"
+    },
+    {
+      "id": "corte",
+      "h": 62,
+      "pausa": true,
+      "parada": 3,
+      "dia": "Sábado 30",
+      "titulo": "Primer corte y ruta alternativa",
+      "que_pasa": "Se corta un tramo de una ruta habitual. La IA lo muestra, explica por qué y manda los camiones por otra ruta.",
+      "hora": "2025-08-30T14:00"
+    },
+    {
+      "id": "camionero",
+      "h": 65,
+      "pausa": true,
+      "parada": 4,
+      "dia": "Sábado 30",
+      "titulo": "Pregunta al camionero",
+      "que_pasa": "Un camión tiene que pasar por un tramo amarillo. La IA le pregunta al camionero y la respuesta cambia el color.",
+      "decision": "respuesta_camionero",
+      "hora": "2025-08-30T17:00"
+    },
+    {
+      "id": "embolsar",
+      "h": 71,
+      "pausa": false,
+      "dia": "Sábado 30",
+      "titulo": "Sin salida: conviene embolsar",
+      "que_pasa": "Los lotes se quedan sin salida. La IA avisa a los productores que conviene embolsar.",
+      "hora": "2025-08-30T23:00"
+    },
+    {
+      "id": "reapertura",
+      "h": 103,
+      "pausa": false,
+      "dia": "Lunes 1",
+      "titulo": "Dejó de llover",
+      "que_pasa": "Los caminos reabren escalonados. La IA programa los lotes pendientes.",
+      "hora": "2025-09-01T07:00"
+    },
+    {
+      "id": "balance",
+      "h": 186,
+      "pausa": true,
+      "parada": 5,
+      "dia": "Jueves 4",
+      "titulo": "Balance de la semana",
+      "que_pasa": "Queda algún cruce de agua cerrado. La IA muestra el contador sin plan y con plan.",
+      "hora": "2025-09-04T18:00"
+    },
+    {
+      "id": "hoy",
+      "h": null,
+      "pausa": true,
+      "parada": 6,
+      "dia": "Hoy",
+      "titulo": "¿Hay piso hoy?",
+      "que_pasa": "El mapa salta a la fecha actual con el pronóstico en vivo.",
+      "hora": null
+    }
+  ],
+  "parametros_plan": {
+    "horaDesde": 6,
+    "horaHasta": 21,
+    "velocidadKmH": 40,
+    "horasFijas": 1.5,
+    "capacidadT": 30,
+    "maxCamionesPorLote": 4,
+    "camionesRitmoNormal": 6,
+    "horaAprobacion": 8,
+    "pesoSinSilobolsa": 2,
+    "pesoBolsa": 0.2
+  },
+  "resultados": {
+    "total_t": 8250,
+    "sin_plan": {
+      "a_tiempo": 2460,
+      "embolsadas": 0,
+      "en_riesgo": 5790,
+      "total": 8250,
+      "retiradas_despues": 2910,
+      "quedan_en_campo": 2880
+    },
+    "con_plan": {
+      "a_tiempo": 4860,
+      "embolsadas": 2730,
+      "en_riesgo": 660,
+      "total": 8250,
+      "retiradas_despues": 3390,
+      "quedan_en_campo": 0
+    }
+  },
+  "propuesta_jueves": [
+    {
+      "lote": "L01",
+      "productor": "Pérez",
+      "silobolsa": false,
+      "en_campo": 720,
+      "saca_t": 720,
+      "queda_t": 0,
+      "accion": "sacar",
+      "primer_viaje": 8,
+      "ultimo_viaje": 60,
+      "dias": [
+        0,
+        1,
+        2
+      ],
+      "corte_previsto": 72,
+      "despues": 0
+    },
+    {
+      "lote": "L02",
+      "productor": "Giménez",
+      "silobolsa": true,
+      "en_campo": 810,
+      "saca_t": 120,
+      "queda_t": 690,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 90,
+      "ultimo_viaje": 90,
+      "dias": [
+        3
+      ],
+      "corte_previsto": null,
+      "despues": 690
+    },
+    {
+      "lote": "L03",
+      "productor": "Bertero",
+      "silobolsa": false,
+      "en_campo": 480,
+      "saca_t": 360,
+      "queda_t": 120,
+      "accion": "sacar_y_esperar",
+      "primer_viaje": 33,
+      "ultimo_viaje": 66,
+      "dias": [
+        1,
+        2
+      ],
+      "corte_previsto": 90,
+      "despues": 120
+    },
+    {
+      "lote": "L04",
+      "productor": "Tosello",
+      "silobolsa": true,
+      "en_campo": 810,
+      "saca_t": 720,
+      "queda_t": 90,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 32,
+      "ultimo_viaje": 81,
+      "dias": [
+        1,
+        2,
+        3
+      ],
+      "corte_previsto": 84,
+      "despues": 90
+    },
+    {
+      "lote": "L05",
+      "productor": "Rinaldi",
+      "silobolsa": false,
+      "en_campo": 450,
+      "saca_t": 450,
+      "queda_t": 0,
+      "accion": "sacar",
+      "primer_viaje": 34,
+      "ultimo_viaje": 87,
+      "dias": [
+        1,
+        2,
+        3
+      ],
+      "corte_previsto": 88,
+      "despues": 0
+    },
+    {
+      "lote": "L06",
+      "productor": "Vignolo",
+      "silobolsa": false,
+      "en_campo": 690,
+      "saca_t": 690,
+      "queda_t": 0,
+      "accion": "sacar",
+      "primer_viaje": 8,
+      "ultimo_viaje": 78,
+      "dias": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "corte_previsto": 82,
+      "despues": 0
+    },
+    {
+      "lote": "L07",
+      "productor": "Dutto",
+      "silobolsa": true,
+      "en_campo": 630,
+      "saca_t": 360,
+      "queda_t": 270,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 61,
+      "ultimo_viaje": 85,
+      "dias": [
+        2,
+        3
+      ],
+      "corte_previsto": 90,
+      "despues": 270
+    },
+    {
+      "lote": "L08",
+      "productor": "Marconi",
+      "silobolsa": true,
+      "en_campo": 360,
+      "saca_t": 240,
+      "queda_t": 120,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 81,
+      "ultimo_viaje": 85,
+      "dias": [
+        3
+      ],
+      "corte_previsto": 88,
+      "despues": 120
+    },
+    {
+      "lote": "L09",
+      "productor": "Bianchi",
+      "silobolsa": false,
+      "en_campo": 600,
+      "saca_t": 540,
+      "queda_t": 60,
+      "accion": "sacar_y_esperar",
+      "primer_viaje": 15,
+      "ultimo_viaje": 67,
+      "dias": [
+        0,
+        1,
+        2
+      ],
+      "corte_previsto": 89,
+      "despues": 60
+    },
+    {
+      "lote": "L10",
+      "productor": "Ferrero",
+      "silobolsa": true,
+      "en_campo": 480,
+      "saca_t": 150,
+      "queda_t": 330,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 78,
+      "ultimo_viaje": 88,
+      "dias": [
+        3
+      ],
+      "corte_previsto": 92,
+      "despues": 330
+    },
+    {
+      "lote": "L11",
+      "productor": "Gallo",
+      "silobolsa": false,
+      "en_campo": 780,
+      "saca_t": 720,
+      "queda_t": 60,
+      "accion": "sacar_y_esperar",
+      "primer_viaje": 9,
+      "ultimo_viaje": 81,
+      "dias": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "corte_previsto": 88,
+      "despues": 60
+    },
+    {
+      "lote": "L12",
+      "productor": "Sosa",
+      "silobolsa": true,
+      "en_campo": 420,
+      "saca_t": 240,
+      "queda_t": 180,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 78,
+      "ultimo_viaje": 88,
+      "dias": [
+        3
+      ],
+      "corte_previsto": 89,
+      "despues": 180
+    },
+    {
+      "lote": "L13",
+      "productor": "Ríos",
+      "silobolsa": false,
+      "en_campo": 540,
+      "saca_t": 540,
+      "queda_t": 0,
+      "accion": "sacar",
+      "primer_viaje": 12,
+      "ultimo_viaje": 78,
+      "dias": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "corte_previsto": 84,
+      "despues": 0
+    },
+    {
+      "lote": "L14",
+      "productor": "Peralta",
+      "silobolsa": true,
+      "en_campo": 300,
+      "saca_t": 150,
+      "queda_t": 150,
+      "accion": "sacar_y_embolsar",
+      "primer_viaje": 84,
+      "ultimo_viaje": 87,
+      "dias": [
+        3
+      ],
+      "corte_previsto": 88,
+      "despues": 150
+    }
+  ],
+  "cambios_sabado": [
+    {
+      "lote": "L02",
+      "productor": "Giménez",
+      "antes": {
+        "lote": "L02",
+        "productor": "Giménez",
+        "silobolsa": true,
+        "en_campo": 810,
+        "saca_t": 480,
+        "queda_t": 330,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 81,
+        "ultimo_viaje": 90,
+        "dias": [
+          3
+        ],
+        "corte_previsto": null,
+        "despues": 330
+      },
+      "despues": {
+        "lote": "L02",
+        "productor": "Giménez",
+        "silobolsa": true,
+        "en_campo": 810,
+        "saca_t": 240,
+        "queda_t": 570,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 60,
+        "ultimo_viaje": 66,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 68,
+        "despues": 570
+      }
+    },
+    {
+      "lote": "L03",
+      "productor": "Bertero",
+      "antes": {
+        "lote": "L03",
+        "productor": "Bertero",
+        "silobolsa": false,
+        "en_campo": 480,
+        "saca_t": 480,
+        "queda_t": 0,
+        "accion": "sacar",
+        "primer_viaje": 81,
+        "ultimo_viaje": 90,
+        "dias": [
+          3
+        ],
+        "corte_previsto": null,
+        "despues": 0
+      },
+      "despues": {
+        "lote": "L03",
+        "productor": "Bertero",
+        "silobolsa": false,
+        "en_campo": 480,
+        "saca_t": 240,
+        "queda_t": 240,
+        "accion": "sacar_y_esperar",
+        "primer_viaje": 60,
+        "ultimo_viaje": 66,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 69,
+        "despues": 240
+      }
+    },
+    {
+      "lote": "L04",
+      "productor": "Tosello",
+      "antes": {
+        "lote": "L04",
+        "productor": "Tosello",
+        "silobolsa": true,
+        "en_campo": 450,
+        "saca_t": 0,
+        "queda_t": 450,
+        "accion": "embolsar",
+        "primer_viaje": 109,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 81,
+        "despues": 450
+      },
+      "despues": {
+        "lote": "L04",
+        "productor": "Tosello",
+        "silobolsa": true,
+        "en_campo": 450,
+        "saca_t": 120,
+        "queda_t": 330,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 65,
+        "ultimo_viaje": 65,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 66,
+        "despues": 330
+      }
+    },
+    {
+      "lote": "L06",
+      "productor": "Vignolo",
+      "antes": {
+        "lote": "L06",
+        "productor": "Vignolo",
+        "silobolsa": false,
+        "en_campo": 210,
+        "saca_t": 120,
+        "queda_t": 90,
+        "accion": "sacar_y_esperar",
+        "primer_viaje": 60,
+        "ultimo_viaje": 60,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 80,
+        "despues": 90
+      },
+      "despues": {
+        "lote": "L06",
+        "productor": "Vignolo",
+        "silobolsa": false,
+        "en_campo": 210,
+        "saca_t": 0,
+        "queda_t": 210,
+        "accion": "esperar",
+        "primer_viaje": 108,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 65,
+        "despues": 210
+      }
+    },
+    {
+      "lote": "L07",
+      "productor": "Dutto",
+      "antes": {
+        "lote": "L07",
+        "productor": "Dutto",
+        "silobolsa": true,
+        "en_campo": 390,
+        "saca_t": 120,
+        "queda_t": 270,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 78,
+        "ultimo_viaje": 78,
+        "dias": [
+          3
+        ],
+        "corte_previsto": 80,
+        "despues": 270
+      },
+      "despues": {
+        "lote": "L07",
+        "productor": "Dutto",
+        "silobolsa": true,
+        "en_campo": 390,
+        "saca_t": 0,
+        "queda_t": 390,
+        "accion": "embolsar",
+        "primer_viaje": 82,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 65,
+        "despues": 390
+      }
+    },
+    {
+      "lote": "L08",
+      "productor": "Marconi",
+      "antes": {
+        "lote": "L08",
+        "productor": "Marconi",
+        "silobolsa": true,
+        "en_campo": 360,
+        "saca_t": 240,
+        "queda_t": 120,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 62,
+        "ultimo_viaje": 78,
+        "dias": [
+          2,
+          3
+        ],
+        "corte_previsto": 79,
+        "despues": 120
+      },
+      "despues": {
+        "lote": "L08",
+        "productor": "Marconi",
+        "silobolsa": true,
+        "en_campo": 360,
+        "saca_t": 0,
+        "queda_t": 360,
+        "accion": "embolsar",
+        "primer_viaje": 104,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 65,
+        "despues": 360
+      }
+    },
+    {
+      "lote": "L09",
+      "productor": "Bianchi",
+      "antes": {
+        "lote": "L09",
+        "productor": "Bianchi",
+        "silobolsa": false,
+        "en_campo": 180,
+        "saca_t": 180,
+        "queda_t": 0,
+        "accion": "sacar",
+        "primer_viaje": 63,
+        "ultimo_viaje": 67,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 79,
+        "despues": 0
+      },
+      "despues": {
+        "lote": "L09",
+        "productor": "Bianchi",
+        "silobolsa": false,
+        "en_campo": 180,
+        "saca_t": 120,
+        "queda_t": 60,
+        "accion": "sacar_y_esperar",
+        "primer_viaje": 63,
+        "ultimo_viaje": 63,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 64,
+        "despues": 60
+      }
+    },
+    {
+      "lote": "L10",
+      "productor": "Ferrero",
+      "antes": {
+        "lote": "L10",
+        "productor": "Ferrero",
+        "silobolsa": true,
+        "en_campo": 360,
+        "saca_t": 240,
+        "queda_t": 120,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 64,
+        "ultimo_viaje": 78,
+        "dias": [
+          2,
+          3
+        ],
+        "corte_previsto": 79,
+        "despues": 120
+      },
+      "despues": {
+        "lote": "L10",
+        "productor": "Ferrero",
+        "silobolsa": true,
+        "en_campo": 360,
+        "saca_t": 120,
+        "queda_t": 240,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 63,
+        "ultimo_viaje": 63,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 64,
+        "despues": 240
+      }
+    },
+    {
+      "lote": "L11",
+      "productor": "Gallo",
+      "antes": {
+        "lote": "L11",
+        "productor": "Gallo",
+        "silobolsa": false,
+        "en_campo": 180,
+        "saca_t": 120,
+        "queda_t": 60,
+        "accion": "sacar_y_esperar",
+        "primer_viaje": 60,
+        "ultimo_viaje": 60,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 77,
+        "despues": 60
+      },
+      "despues": {
+        "lote": "L11",
+        "productor": "Gallo",
+        "silobolsa": false,
+        "en_campo": 180,
+        "saca_t": 0,
+        "queda_t": 180,
+        "accion": "esperar",
+        "primer_viaje": 107,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 64,
+        "despues": 180
+      }
+    },
+    {
+      "lote": "L12",
+      "productor": "Sosa",
+      "antes": {
+        "lote": "L12",
+        "productor": "Sosa",
+        "silobolsa": true,
+        "en_campo": 420,
+        "saca_t": 360,
+        "queda_t": 60,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 82,
+        "ultimo_viaje": 89,
+        "dias": [
+          3
+        ],
+        "corte_previsto": null,
+        "despues": 60
+      },
+      "despues": {
+        "lote": "L12",
+        "productor": "Sosa",
+        "silobolsa": true,
+        "en_campo": 420,
+        "saca_t": 0,
+        "queda_t": 420,
+        "accion": "embolsar",
+        "primer_viaje": 84,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 69,
+        "despues": 420
+      }
+    },
+    {
+      "lote": "L14",
+      "productor": "Peralta",
+      "antes": {
+        "lote": "L14",
+        "productor": "Peralta",
+        "silobolsa": true,
+        "en_campo": 300,
+        "saca_t": 120,
+        "queda_t": 180,
+        "accion": "sacar_y_embolsar",
+        "primer_viaje": 65,
+        "ultimo_viaje": 65,
+        "dias": [
+          2
+        ],
+        "corte_previsto": 79,
+        "despues": 180
+      },
+      "despues": {
+        "lote": "L14",
+        "productor": "Peralta",
+        "silobolsa": true,
+        "en_campo": 300,
+        "saca_t": 0,
+        "queda_t": 300,
+        "accion": "embolsar",
+        "primer_viaje": 102,
+        "ultimo_viaje": null,
+        "dias": [],
+        "corte_previsto": 65,
+        "despues": 300
+      }
+    }
+  ]
+}

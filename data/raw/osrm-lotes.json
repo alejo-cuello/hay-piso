@@ -1,0 +1,604 @@
+{
+ "-62.06387,-33.179291": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-62.06387,-33.179291;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 3869,
+       "summary": "",
+       "duration": 3869,
+       "distance": 59586.4
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 3869,
+     "duration": 3869,
+     "distance": 59586.4
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "kEcyha9HMoWgBQAAoQUAAAAAAAAAAAAAOhl6RHMaekQAAAAAAAAAAKAFAAChBQAAAAAAAAAAAACnmAAAAvtM_GW5Bf4C-0z8ZbkF_gAA_wsAAAAA",
+     "location": [
+      -62.06387,
+      -33.179291
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.833552,-32.960089": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.833552,-32.960089;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 1412,
+       "summary": "",
+       "duration": 1412,
+       "distance": 18783.4
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 1412,
+     "duration": 1412,
+     "distance": 18783.4
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "V-w0hU7YJohUAgAAVQIAAAAAAAAAAAAAoqklRNCxJUQAAAAAAAAAAFQCAABVAgAAAAAAAAAAAACnmAAAsH5Q_KcRCf6wflD8pxEJ_gAA_wsAAAAA",
+     "location": [
+      -61.833552,
+      -32.960089
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.719802,-33.164338": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.719802,-33.164338;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 1175.3,
+       "summary": "",
+       "duration": 1175.3,
+       "distance": 15281.9
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 1175.3,
+     "duration": 1175.3,
+     "distance": 15281.9
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "PpTjiEGU44ilAwAApgMAAAAAAAAAAAAAhKyBRA2pgUQAAAAAAAAAAKUDAACmAwAAAAAAAAAAAACnmAAABjtS_M7zBf4GO1L8zvMF_gAADwwAAAAA",
+     "location": [
+      -61.719802,
+      -33.164338
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.556211,-32.988258": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.556211,-32.988258;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2695.4,
+       "summary": "",
+       "duration": 2695.4,
+       "distance": 32598.7
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2695.4,
+     "duration": 2695.4,
+     "distance": 32598.7
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "orrLjLs73Ix-AgAAfwIAAAAAAAAAAAAAe24xRCNmMUQAAAAAAAAAAH4CAAB_AgAAAAAAAAAAAACnmAAADLpU_J6jCP4NulT8nqMI_gAAnxUAAAAA",
+     "location": [
+      -61.556212,
+      -32.988258
+     ],
+     "name": "",
+     "distance": 0.093479562
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.767522,-33.014624": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.767522,-33.014624;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 1036.5,
+       "summary": "",
+       "duration": 1036.5,
+       "distance": 12065.8
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 1036.5,
+     "duration": 1036.5,
+     "distance": 12065.8
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "Js_DhyjPw4dBAAAAxwIAAIUCAAAAAAAAfwE2QveI9kP85t9DAAAAAEEAAADHAgAAhQIAAAAAAACnmAAAnoBR_KA8CP6egFH8oDwI_gIAzxMAAAAA",
+     "location": [
+      -61.767522,
+      -33.014624
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.509412,-33.159618": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.509412,-33.159618;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2100,
+       "summary": "",
+       "duration": 2100,
+       "distance": 30052.5
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2100,
+     "duration": 2100,
+     "distance": 30052.5
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "ZoRBhS8Ih4wHAAAAqAIAAKACAAAAAAAACzcKQYu0PEQ9hTpEAAAAAAcAAACoAgAAoAIAAAAAAACnmAAA3XBV_D0GBv7ccFX8PgYG_gQA3w4AAAAA",
+     "location": [
+      -61.509411,
+      -33.159619
+     ],
+     "name": "",
+     "distance": 0.144911917
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.715193,-33.257612": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.715193,-33.257612;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2861.5,
+       "summary": "",
+       "duration": 2861.5,
+       "distance": 28992.5
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2861.5,
+     "duration": 2861.5,
+     "distance": 28992.5
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "bdLxiHHS8YjwBQAAqQUAAAAAAABIAAAAmP6DRHZ8e0QAAAAAK2RIQvAFAACpBQAAAAAAAEgAAACnmAAABk1S_HSHBP4HTVL8dIcE_gAAPwkAAAAA",
+     "location": [
+      -61.715194,
+      -33.257612
+     ],
+     "name": "",
+     "distance": 0.09316222475
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.839533,-33.230669": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.839533,-33.230669;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2207,
+       "summary": "",
+       "duration": 2207,
+       "distance": 31292.2
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2207,
+     "duration": 2207,
+     "distance": 31292.2
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "N_vjiEQRvItfAwAAYQMAADgCAAAAAAAAVfZvRCb6b0RV8h1EAAAAAF8DAABhAwAAOAIAAAAAAACnmAAAU2dQ_LPwBP5TZ1D8s_AE_gQA3w4AAAAA",
+     "location": [
+      -61.839533,
+      -33.230669
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.846999,-33.120382": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.846999,-33.120382;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 694.5,
+       "summary": "",
+       "duration": 694.5,
+       "distance": 9691.4
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 694.5,
+     "duration": 694.5,
+     "distance": 9691.4
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "aofjiHqH44i4AwAAuQMAAAAAAAAAAAAA81clRCBSJUQAAAAAAAAAALgDAAC5AwAAAAAAAAAAAACnmAAAKUpQ_IKfBv4pSlD8gp8G_gAAbwYAAAAA",
+     "location": [
+      -61.846999,
+      -33.120382
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.917001,-33.084953": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.917001,-33.084953;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 1491.7,
+       "summary": "",
+       "duration": 1491.7,
+       "distance": 13385.8
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 1491.7,
+     "duration": 1491.7,
+     "distance": 13385.8
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "GAkhjN457Y34BAAA-QQAAAAAAAAAAAAAY-lcRGPpXEQAAAAAAAAAAPgEAAD5BAAAAAAAAAAAAACnmAAAtzhP_OcpB_63OE_85ykH_gAAHxIAAAAA",
+     "location": [
+      -61.917001,
+      -33.084953
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-62.040371,-32.953374": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-62.040371,-32.953374;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2046.8,
+       "summary": "",
+       "duration": 2046.8,
+       "distance": 35560.8
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2046.8,
+     "duration": 2046.8,
+     "distance": 35560.8
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "9I7-jUaR_o1NAgAAjAAAAAAAAADBAQAAa50jRJiAG0MAAAAAk2_5Q00CAACMAAAAAAAAAMEBAACnmAAAzVZN_OIrCf7NVk384isJ_gAAbwYAAAAA",
+     "location": [
+      -62.040371,
+      -32.953374
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.66399,-32.947046": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.66399,-32.947046;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2216.4,
+       "summary": "",
+       "duration": 2216.4,
+       "distance": 25410.7
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2216.4,
+     "duration": 2216.4,
+     "distance": 25410.7
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "QRA-hEEjzoXxAQAA8gEAAAAAAAAAAAAAXD8KROM2CkQAAAAAAAAAAPEBAADyAQAAAAAAAAAAAACnmAAAChVT_JpECf4KFVP8mkQJ_gAADwEAAAAA",
+     "location": [
+      -61.66399,
+      -32.947046
+     ],
+     "name": "Límite departamental Belgrano - Iriondo",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.611593,-33.090499": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.611593,-33.090499;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 2224.4,
+       "summary": "",
+       "duration": 2224.4,
+       "distance": 25583.8
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 2224.4,
+     "duration": 2224.4,
+     "distance": 25583.8
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "pBOwhWt4vIsyAwAAMgMAAAAAAAAAAAAAHv8NROr1DUQAAAAAAAAAADIDAAAyAwAAAAAAAAAAAACnmAAAt-FT_D0UB_634VP8PRQH_gAAPwkAAAAA",
+     "location": [
+      -61.611593,
+      -33.090499
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ },
+ "-61.803772,-33.181873": {
+  "url": "https://router.project-osrm.org/route/v1/driving/-61.803772,-33.181873;-61.792559,-33.090088?overview=false",
+  "respuesta": {
+   "code": "Ok",
+   "routes": [
+    {
+     "legs": [
+      {
+       "steps": [],
+       "weight": 1690.4,
+       "summary": "",
+       "duration": 1690.4,
+       "distance": 12157.6
+      }
+     ],
+     "weight_name": "routability",
+     "weight": 1690.4,
+     "duration": 1690.4,
+     "distance": 12157.6
+    }
+   ],
+   "waypoints": [
+    {
+     "hint": "D4njiGRSQoxtBgAAbQYAAAAAAAAAAAAAq8qORB_HjkQAAAAAAAAAAG0GAABtBgAAAAAAAAAAAACnmAAABPNQ_E-vBf4E81D8T68F_gAAXxYAAAAA",
+     "location": [
+      -61.803772,
+      -33.181873
+     ],
+     "name": "",
+     "distance": 0
+    },
+    {
+     "hint": "RGk2hP___38AAAAARAAAAAAAAAAAAAAAAAAAALxM0UIAAAAAAAAAAAAAAABEAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAARWk2hEZpNoQAAAAAFQAAAAAAAAAAAAAAAAAAAOC-aEEAAAAAAAAAAAAAAAAVAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAADwwAAAAASWk2hP___39DAAAAQwAAAAAAAAAAAAAAhaTNQgAAAAAAAAAAAAAAAEMAAABDAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAvxEAAAAAIWk2hENpNoR8AAAAAAAAAAAAAAAAAAAAEnmsQgAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAACnmAAA0R5R_NgVB_7RHlH82BUH_gAAHwwAAAAA",
+     "location": [
+      -61.792559,
+      -33.090088
+     ],
+     "name": "Bolevard San Juan / Leandro N. Alem / Bolevard San Juan / Leandro N. Alem",
+     "distance": 0
+    }
+   ]
+  }
+ }
+}

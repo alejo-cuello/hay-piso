@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Hay piso?</title>
+  <meta name="description" content="Qué caminos rurales se cortan con la lluvia, cuándo reabren y cómo sacar la cosecha a tiempo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1422'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%2335c98b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f6c443'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%23f0506e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div id="carga"><div><b>¿Hay piso?</b><span>Cargando caminos, lluvia y lotes…</span></div></div>
+
+  <header class="barra" data-plegable="barra">
+    <div class="marca">
+      <span class="luces"><i></i><i></i><i></i></span>
+      <div><b>¿Hay piso?</b><small>Arteaga · datos reales</small></div>
+    </div>
+
+    <div class="reloj">
+      <b data-dia>Jueves 28 de agosto</b>
+      <span data-hora>00:00</span>
+      <small data-clima>Sin lluvia</small>
+    </div>
+
+    <div class="controles">
+      <button type="button" data-play title="Reproducir o pausar (barra espaciadora)">▶ Reproducir</button>
+      <button type="button" data-siguiente class="principal" title="Ir al próximo momento (flecha derecha)">Siguiente evento →</button>
+      <button type="button" data-hoy title="Saltar a la fecha actual con el pronóstico en vivo">Hoy</button>
+      <button type="button" data-reiniciar title="Volver al jueves 28">Reiniciar</button>
+      <button type="button" data-ritmo title="Velocidad del reloj: normal, doble o cuádruple">Velocidad 1×</button>
+      <small data-proximo></small>
+    </div>
+
+    <div class="contadores">
+      <div class="contador riesgo"><small data-rot-riesgo>En riesgo</small><b data-riesgo>0 t</b><i data-riesgo-sin></i></div>
+      <div class="contador tiempo"><small>Salieron a tiempo</small><b data-tiempo>0 t</b><i data-tiempo-sin></i></div>
+      <div class="contador bolsa"><small>Embolsadas</small><b data-bolsa>0 t</b><i data-despues></i></div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="chats" data-plegable="chats">
+      <p class="chats-titulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.800zM19 14l.9 2.600 2.600.9-2.600.9L19 21l-.9-2.600-2.600-.9 2.600-.900z"/></svg><span><b>La IA escribe estos mensajes sola.</b> WhatsApp simulado</span></p>
+      <div class="telefono" data-plegable="camioneros"><section class="wa" data-chat="camionero" aria-label="WhatsApp simulado de los camioneros"></section></div>
+      <div class="telefono" data-plegable="productores"><section class="wa" data-chat="productor" aria-label="WhatsApp simulado de los productores"></section></div>
+    </aside>
+
+    <section class="centro">
+      <div class="mapa-caja">
+        <div id="mapa"></div>
+        <div class="leyenda" data-plegable="leyenda">
+          <span><i class="v"></i>Se pasa <b data-pct-verde>100%</b></span>
+          <span><i class="a"></i>Dudoso <b data-pct-amarillo>0%</b></span>
+          <span><i class="r"></i>Cortado <b data-pct-rojo>0%</b></span>
+          <em>% de km de tierra</em>
+          <span class="sep"><i class="asf"></i>Asfalto</span>
+          <span><i class="cal"></i>Calles de pueblo</span>
+        </div>
+        <div class="momento" data-momento data-plegable="momento" hidden></div>
+        <div class="rutas-clave" data-rutas-clave data-plegable="rutas" hidden><span><i class="vieja"></i>Ruta habitual, cortada</span><span><i class="nueva"></i>Ruta alternativa</span></div>
+        <div class="ficha" data-ficha data-plegable="ficha" hidden></div>
+        <div class="invitacion-caja" data-plegable="invitacion">
+          <button type="button" class="invitacion" data-invitacion>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.2V5a2 2 0 114 0v5.1l5.4 1.1a2 2 0 011.6 2.2l-.7 5a3 3 0 01-3 2.6h-4.5a3 3 0 01-2.3-1.1L5 14.4a1.6 1.6 0 012.3-2.2z"/></svg>
+            <span><b>Tocá cualquier camino</b> para ver cuánta agua retiene y por qué está de ese color</span>
+          </button>
+        </div>
+        <div class="creditos" data-plegable="creditos">Caminos y cursos de agua © colaboradores de OpenStreetMap · Clima: Open-Meteo · Acopio, lotes y camiones ficticios</div>
+      </div>
+      <div class="franja-caja" data-plegable="franja">
+        <canvas id="franja"></canvas>
+      </div>
+    </section>
+
+    <aside class="ia" data-ia data-plegable="ia">
+      <header><b>IA del acopio</b><small data-modelo>…</small></header>
+      <div class="mensajes" data-mensajes></div>
+      <div class="sugeridas" data-sugeridas></div>
+      <form autocomplete="off"><input type="text" placeholder="Pedile algo a la IA…" aria-label="Mensaje para la IA"><button type="submit" aria-label="Enviar">➤</button></form>
+    </aside>
+  </main>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
