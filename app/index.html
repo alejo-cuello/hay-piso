@@ -110,7 +110,15 @@
             <select data-dias autocomplete="off"><option value="2" selected>2 días</option><option value="3">3 días</option><option value="4">4 días</option><option value="5">5 días</option><option value="6">6 días</option><option value="7">7 días</option></select>
           </label>
         </div>
-        <canvas id="franja"></canvas>
+        <div class="franja-cuerpo">
+          <p class="franja-resumen" data-franja-resumen role="status" hidden></p>
+          <div class="franja-desliza" data-franja-desliza>
+            <div class="franja-pista" data-franja-pista>
+              <div class="franja-botones" data-franja-botones role="group" aria-label="Día del pronóstico: muestra el peor estado de ese día" hidden></div>
+              <canvas id="franja"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

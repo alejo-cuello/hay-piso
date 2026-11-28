@@ -87,7 +87,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--col-c
 .mapa-caja { position: relative; min-height: 0; }
 #mapa { position: absolute; inset: 0; }
 .franja-caja { display: flex; border-top: 1px solid var(--borde); background: var(--panel); }
-#franja { flex: 1 1 0; min-width: 0; height: 100%; display: block; cursor: pointer; }
+.franja-cuerpo { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.franja-desliza { flex: 1; min-height: 0; overflow: hidden; }
+.franja-pista { position: relative; height: 100%; }
+#franja { width: 100%; height: 100%; display: block; cursor: pointer; }
+#franja:focus-visible { outline: 2px solid var(--papel); outline-offset: -2px; }
 
 /* ---- Map overlays */
 
@@ -249,10 +253,46 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--col-c
 .ia input:focus { outline: none; border-color: var(--azul); }
 .ia form button { background: var(--acento); border: 0; border-radius: 10px; width: 40px; color: #04150d; font-size: 15px; }
 
+/* ---- "Hoy" mode on the week strip: its only control. */
+body.modo-hoy:not(.plegado-franja) { --fila-franja: 140px; }
+.franja-resumen {
+  flex: none; display: flex; align-items: center; gap: 4px 14px; margin: 0; padding: 4px 14px; overflow-x: auto; scrollbar-width: none;
+  font-size: 12.5px; white-space: nowrap; color: var(--tinta-2); font-variant-numeric: tabular-nums;
+}
+.franja-resumen[hidden], .franja-botones[hidden] { display: none; }
+.franja-resumen b { color: var(--tinta); }
+.franja-resumen i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; }
+.franja-resumen i.verde { background: var(--firme); }
+.franja-resumen i.amarillo { background: var(--dudoso); }
+.franja-resumen i.rojo { background: var(--cortado); }
+.franja-resumen .lotes.hay { color: var(--cortado); font-weight: 700; cursor: help; }
+.franja-resumen .aviso { max-width: 260px; overflow: hidden; text-overflow: ellipsis; color: var(--dudoso); }
+.franja-resumen .aviso.suelto { max-width: none; white-space: normal; }
+/* Day names over their columns: the chart draws with 14px at each side. */
+.franja-botones { position: absolute; left: 14px; right: 14px; top: 0; display: grid; grid-template-columns: repeat(var(--columnas, 8), minmax(0, 1fr)); }
+.franja-botones button {
+  display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0 2px; padding: 1px 2px 2px; overflow: hidden;
+  background: var(--suelo-2); border: 1px solid var(--huella-fuerte); border-radius: 7px; color: var(--tinta); line-height: 1.2; white-space: nowrap; cursor: pointer;
+}
+.franja-botones button:hover { border-color: var(--papel); }
+.franja-botones b { font-size: 12px; }
+.franja-botones b i { font-style: normal; }
+.franja-botones span { font-size: 12px; color: var(--lluvia); font-variant-numeric: tabular-nums; }
+.franja-botones button[aria-pressed="true"] { background: var(--papel); border-color: var(--papel); color: var(--sobre-papel); }
+.franja-botones button[aria-pressed="true"] span { color: var(--sobre-papel); }
+.franja-botones button.contiene { border-color: var(--papel); }
+.franja-caja.plegado .franja-cuerpo { display: none; }
+/* Narrow columns (a laptop with the AI window open): "Hoy" without its date. */
+@media (min-width: 641px) and (max-width: 1400px) {
+  .franja-botones b i { display: none; }
+}
+.ficha-momento { margin: 0 0 4px; font-size: 12px; color: var(--tinta-3); }
+body.modo-hoy .lote:not(.sin-salida) small { display: none; }
+
 /* Live mode: the week's counters and lot tonnes do not apply to today. */
 body.modo-hoy .boton-balance { display: none; }
 body.modo-hoy .controles [data-play], body.modo-hoy .controles [data-siguiente] { opacity: 0.35; pointer-events: none; }
-body.modo-hoy .lote i, body.modo-hoy .lote small { display: none; }
+body.modo-hoy .lote i { display: none; }
 body.modo-hoy .reloj { min-width: 0; }
 .reloj b { white-space: nowrap; }
 
@@ -544,8 +584,9 @@ body:not(.plegado-ia) .flotante-ia { display: none; }
 }
 .flotante-demo:hover { background: #e02a4a; }
 .flotante-demo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.flotante-demo[aria-expanded="true"] { background: #9f142d; border-color: #fff; }
 body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170px) + 10px); }
+/* While its box is open there is nothing for the button to do. */
+body.demo-abierta .flotante-demo { display: none; }
 
 .demo-caja {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-width: 0;
@@ -553,6 +594,18 @@ body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170
   animation: aparecer 0.25s ease-out;
 }
 .demo-caja[hidden] { display: none; }
+/* Just opened: two pulses on the border of the box, then the first button to press keeps beating. */
+.demo-caja.llamando { animation: llamar-caja 0.8s ease-out 2; }
+.demo-caja.llamando .controles .a-presionar { outline: 2px solid #fff; outline-offset: 1px; animation: llamar-boton 1.3s ease-in-out 1.6s infinite; }
+@keyframes llamar-caja {
+  0% { box-shadow: 0 0 0 0 var(--demo); }
+  35% { box-shadow: 0 0 0 3px var(--demo), 0 0 22px 6px var(--demo); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+@keyframes llamar-boton {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--demo); }
+  45% { transform: scale(1.06); box-shadow: 0 0 0 6px var(--demo), 0 0 18px 8px var(--demo); }
+}
 .demo-caja .controles { grid-template-columns: repeat(5, auto); }
 .demo-caja .boton-ritmo { display: flex; align-items: center; justify-content: center; gap: 6px; font-variant-numeric: tabular-nums; }
 .boton-ritmo svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
@@ -614,9 +667,16 @@ body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170
   .demo-cerrar { margin-left: auto; }
   /* With the demo box open the header is taller: the AI sheet gives it room. */
   body.demo-abierta .ia { height: 55vh; height: 55svh; }
-  body.demo-abierta:not(.plegado-ia) .flotante-demo { bottom: calc(8px + 55vh + 10px); bottom: calc(8px + 55svh + 10px); }
 }
 @media (max-width: 640px) {
+  /* The card goes over the zoom buttons, which now sit on the left. */
+  .ficha { z-index: 4; }
+  /* "Hoy" on a phone: wide day columns, three at a time, and the rest with a swipe. */
+  body.modo-hoy:not(.plegado-franja) { --fila-franja: 168px; }
+  body.modo-hoy .franja-desliza { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  body.modo-hoy .franja-pista { width: max(100%, calc(var(--columnas, 1) * 96px + 28px)); }
+  body.modo-hoy #franja { touch-action: pan-x pan-y; }
+  body.modo-hoy .franja-resumen { flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; white-space: normal; }
   /* Compact box: the next event in the first row, three buttons in the second, the cross in the corner. */
   .demo-caja { position: relative; gap: 6px; padding: 7px 10px; }
   .demo-caja .reloj { padding-right: 26px; }
@@ -631,5 +691,7 @@ body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170
   .maplibregl-ctrl-bottom-right .maplibregl-ctrl { float: left; margin-left: 10px; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Without movement the white ring alone marks the button. */
+  .demo-caja.llamando, .demo-caja.llamando .controles .a-presionar { animation: none; }
   .flotante-ia, .flotante-ia::before, .flotante-ia::after, .flotante-ia .riel-aviso { animation: none; }
 }

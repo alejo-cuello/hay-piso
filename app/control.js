@@ -4,6 +4,7 @@ import { PARAMETROS } from './motor/parametros.js';
 import { PLAN, correrSemana } from './motor/plan.js';
 import { MOMENTOS } from './motor/momentos.js';
 import { simular, humedadRelativa, esTierra } from './motor/semaforo.js';
+import { Pronostico } from './motor/pronostico.js';
 
 // The clock is slow on purpose: a person has to see the roads change and the trucks move.
 const VELOCIDAD_NORMAL = 1.5; // simulated hours per second while playing
@@ -321,6 +322,7 @@ export class Control {
       const sims = m.tramos.map((t) => simular(t, datos.celdas[t.celda].lluvia, humRel[t.celda], m.P));
       hoy.ahora = i;
       hoy.sims = sims;
+      hoy.pronostico = new Pronostico(m, datos, sims, humRel, i);
       hoy.colores = (h) => {
         const c = new Uint8Array(m.tramos.length);
         for (let k = 0; k < c.length; k++) c[k] = sims[k].color[h];
@@ -331,8 +333,8 @@ export class Control {
       const total = km[0] + km[1] + km[2];
       // First forecast hour in which at least 5% of the earth kilometres are red.
       let primerCorte = null;
-      // Seven days counting today (the data carries one more, only for the week strip).
-      for (let h = i; h < Math.min(datos.horas.length, 14 * 24) && primerCorte === null; h++) {
+      // Same window as the map: from now to the end of the seventh day after today.
+      for (let h = i; h <= hoy.pronostico.ultima && primerCorte === null; h++) {
         let rojo = 0;
         m.tramos.forEach((t, k) => esTierra(t.clase) && sims[k].color[h] === 2 && (rojo += t.km));
         if (rojo / total >= 0.05) primerCorte = datos.horas[h];

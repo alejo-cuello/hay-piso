@@ -25,13 +25,22 @@ export class Franja {
     this.resumen = m.horas.map((_, h) => m.resumenColores(h));
     this.maxLluvia = Math.max(...m.celdas[0].lluvia, 10);
     lienzo.addEventListener('click', (e) => {
-      if (control.hoy || !this.ventana) return;
-      const r = lienzo.getBoundingClientRect();
-      const { desde, horas } = this.ventana;
-      const f = Math.max(0, Math.min(1, (e.clientX - r.left - this.margen) / (r.width - 2 * this.margen)));
-      control.irA(desde + f * (horas - 1));
+      const h = this.horaEn(e.clientX);
+      if (h === null) return;
+      // In "Hoy" the strip chooses the hour of the forecast.
+      if (control.hoy) this.alElegirHoy?.(h);
+      else control.irA(h);
     });
     new ResizeObserver(() => this.dibujar()).observe(lienzo);
+  }
+
+  // The hour under a horizontal position of the screen (null while there are no hours to choose).
+  horaEn(clientX) {
+    if (!this.ventana) return null;
+    const r = this.lienzo.getBoundingClientRect();
+    const { desde, horas } = this.ventana;
+    const f = Math.max(0, Math.min(1, (clientX - r.left - this.margen) / (r.width - 2 * this.margen)));
+    return desde + f * (horas - 1);
   }
 
   // How many days after today the strip shows.
@@ -98,12 +107,15 @@ export class Franja {
       const ancho = 24 * paso;
       ctx.fillStyle = d % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.055)';
       ctx.fillRect(x0, 0, ancho, H);
+      if (v.sinNombres) return; // in "Hoy" the names are buttons over the chart
       ctx.save();
       ctx.beginPath();
       ctx.rect(x0, 0, ancho - 2, H);
       ctx.clip();
       ctx.fillStyle = d === 0 ? '#e8eef8' : '#8a97ab';
-      const nombre = d === 0 && ancho >= 90 ? `Hoy · ${e.texto}` : e.texto;
+      let nombre = d === 0 && ancho >= 90 ? `Hoy · ${e.texto}` : e.texto;
+      // A cut label reads as another date ("Sáb 28" as "Sáb 2"): in narrow columns, only the number.
+      if (ctx.measureText(nombre).width > ancho - 7) nombre = nombre.split(" ").at(-1);
       ctx.fillText(e.detalle && ancho >= 100 ? `${nombre} · ${e.detalle}` : nombre, x0 + 5, 4);
       ctx.restore();
     });
@@ -124,11 +136,12 @@ export class Franja {
       }
     }
 
-    // Traffic light of the zone, hour by hour (dim after the playhead).
+    // Traffic light of the zone, hour by hour (dim after the playhead; in "Hoy" the forecast is what
+    // is being looked at, so it stays readable).
     for (let h = v.desde; h < fin; h++) {
       const r = v.resumen(h);
       let y = yBase + 4;
-      ctx.globalAlpha = h <= v.ahora ? 1 : 0.22;
+      ctx.globalAlpha = h <= v.ahora ? 1 : v.alfaFuturo ?? 0.22;
       for (const [pct, color] of [[r.rojo, COLOR.rojo], [r.amarillo, COLOR.amarillo], [r.verde, COLOR.verde]]) {
         const a = (pct / 100) * 14;
         ctx.fillStyle = color;
@@ -145,6 +158,14 @@ export class Franja {
       ctx.beginPath();
       ctx.arc(x(mo.h), 24, mo.pausa ? 4.5 : 2.5, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // The whole day selected in "Hoy": its column is framed and there is no playhead.
+    if (v.diaElegido !== undefined) {
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(borde(v.diaElegido) + 1, 1, 24 * paso - 3, H - 2);
+      return;
     }
 
     // Playhead.
@@ -191,7 +212,10 @@ export class Franja {
       lluvia: (h) => lluvia[h],
       resumen: (h) => resumen[h],
       ahora: hoy.ahora,
-      cabezal: hoy.ahora,
+      cabezal: this.momentoHoy?.()?.hora ?? hoy.ahora,
+      diaElegido: this.momentoHoy?.()?.hora === null ? this.momentoHoy().dia : undefined,
+      alfaFuturo: 0.75,
+      sinNombres: true,
       // Same scale for any number of days, so the bars do not change size when the range does.
       maxLluvia: Math.max(5, ...lluvia.slice(desde, desde + (SIGUIENTES.maximo + 1) * 24)),
       momentos: [],

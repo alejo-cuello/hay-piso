@@ -39,21 +39,27 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
 ## Cómo se usa
 
 - El botón **Balance**, arriba a la derecha, abre una ventana con los contadores de toneladas (En riesgo, Salieron a tiempo y Embolsadas), qué cuenta cada uno, el total y un detalle por lote que arranca cerrado. El reloj sigue corriendo y los números se actualizan. En el modo Hoy el botón se oculta.
-- El botón flotante rojo **Demo** muestra en la barra de arriba la fecha, la hora, la lluvia y los controles de la semana. Se cierra con el mismo botón o con su cruz, y al cargar arranca cerrado. Los atajos de teclado funcionan aunque esté cerrado.
+- El botón flotante rojo **Demo** muestra en la barra de arriba la fecha, la hora, la lluvia y los controles de la semana, y se oculta mientras la caja está abierta. Al abrirla, el borde de la caja parpadea y después late el primer botón a presionar (**Siguiente evento**, o **Volver a la semana** en el modo Hoy), hasta que se toca algún botón. La caja se cierra con su cruz o al presionar **Hoy**, y entonces vuelve el botón Demo. Al cargar arranca cerrada. Los atajos de teclado funcionan aunque esté cerrada.
 - **Siguiente evento** (o flecha derecha) salta al próximo momento de la semana. Mientras el reloj avanza aparece **Pausar** al lado. La barra espaciadora hace avanzar o pausa el reloj. Un clic en la franja de abajo salta a esa hora.
 - La franja de abajo muestra hoy y los 2 días siguientes; la lista "Días después de hoy" la amplía hasta 7. En la simulación, hoy es el día del reloj (la semana termina el jueves 4, así que al final se ven menos días). Con el botón **Hoy**, es la fecha real con el pronóstico en vivo.
 - Tocá cualquier camino del mapa para ver su ficha: cuánta agua retiene, sus umbrales, la curva de la semana y por qué está de ese color.
 - El panel de la derecha acepta preguntas, por ejemplo "¿Qué saco primero?" o "Mandá el camión 3 por otro lado".
 - La app abre con la vista satelital y 5 km a la redonda de Arteaga. Cuando la semana avanza, la cámara muestra toda la zona y encuadra cada evento. Los lotes quedan fuera de la vista inicial (el más cercano está a unos 6 km).
 - Arriba a la izquierda del mapa, **Mapa / Satélite** cambia el fondo. Arranca siempre en satélite. La imagen satelital es un mosaico fijo de 2016: sirve para ubicarse, no muestra el estado de los caminos. Su atribución está en **Fuentes**, abajo a la izquierda del mapa.
-- **Hoy** muestra el mapa de la fecha actual con el pronóstico en vivo de Open-Meteo.
+- **Hoy** muestra los caminos desde la hora actual hasta el final del séptimo día siguiente, con la lluvia por hora que pronostica Open-Meteo y el mismo semáforo de la simulación:
+  - Todo se maneja desde la franja de abajo. Un clic en el **nombre de un día** muestra el **peor estado** de cada camino en ese día (hoy cuenta desde la hora actual). Un clic en el **gráfico**, o arrastrar sobre él, muestra una hora puntual; con el teclado, las flechas avanzan de a una hora e Inicio vuelve a la actual. El modo abre en la hora actual.
+  - Una línea resume el día u hora elegidos: lluvia, porcentaje de kilómetros de tierra en cada estado y cantidad de lotes sin salida (sus nombres aparecen al pasar el mouse). Esos lotes también se marcan en el mapa. Los lotes se revisan hora por hora.
+  - En el celular, las columnas son más anchas y el resto de los días aparece deslizando la franja hacia el costado.
+  - Al tocar un camino o un lote, la ficha dice cómo estará y cuándo se prevé que se corte o se vuelva a pasar. Si dice que no hay cortes previstos, es solo hasta el final de esos días.
+  - La franja se abre con los 7 días siguientes y, al volver a la semana, queda como estaba.
+  - Si no se puede consultar la lluvia por hora, la app lo avisa y no muestra estados.
 - El chat de Silo arranca cerrado: se abre con el botón flotante **Gestión**, que cuenta los mensajes sin leer, y se cierra con la cruz o con Escape.
 - La columna de WhatsApp, a la izquierda, arranca abierta con sus dos teléfonos. La franja de abajo y los bloques chicos arrancan cerrados y se abren con su botón de flecha. Los teléfonos, la franja y el chat vuelven a su estado inicial en cada carga. El chat y los bloques cerrados se abren solos cuando la IA espera una respuesta ahí.
 
 ## Pruebas
 
 ```bash
-node --test tests/motor.test.mjs   # 7 pruebas del motor, la IA sin modelo y los momentos
+node --test tests/*.test.mjs       # 12 pruebas: motor, IA sin modelo, momentos y pronóstico de "Hoy"
 node scripts/04-semaforo.mjs       # las nueve condiciones del semáforo
 node scripts/06-plan.mjs           # las condiciones del plan
 node scripts/08-ia.mjs             # con el servidor andando y la clave cargada

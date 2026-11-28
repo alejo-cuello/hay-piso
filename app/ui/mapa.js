@@ -127,7 +127,8 @@ export class Mapa {
     // Hover hint: the water count of the road under the pointer, and the invitation to click.
     this.pista = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'pista', offset: 14, maxWidth: '260px' });
     m.on('mousemove', (e) => {
-      const f = this.control.hoy ? null : elegir(e);
+      // With only the daily forecast there is no state to hint at.
+      const f = this.control.hoy && !this.control.hoy.pronostico ? null : elegir(e);
       m.getCanvas().style.cursor = f ? 'pointer' : '';
       if (!f) return this.pista.remove();
       this.pista.setLngLat(e.lngLat).setHTML(this.textoPista(f.id)).addTo(m);
@@ -141,7 +142,8 @@ export class Mapa {
     const t = this.mundo.tramos[k];
     const ruta = t.ref ? `<b>${etiquetaRuta(t.ref)}</b> · ` : '';
     if (!esTierra(t.clase)) return `${ruta}${t.clase === 'urbano' ? 'Calle de pueblo' : 'Asfalto'}: siempre se pasa`;
-    const e = this.mundo.explicar(k, this.control.h);
+    const p = this.control.hoy?.pronostico;
+    const e = p ? p.explicar(k, p.horaDeReferencia(k, this.momentoHoy())) : this.mundo.explicar(k, this.control.h);
     return `${ruta}<span class="punto ${e.color}"></span>Retiene <b>${String(e.agua_retenida_mm).replace('.', ',')} mm</b> · se corta con ${String(e.umbral_corte_mm).replace('.', ',')}<small>Tocá para ver el análisis</small>`;
   }
 
@@ -241,6 +243,25 @@ export class Mapa {
     return this.geoViajes.get(v);
   }
 
+  // "Hoy" mode: only which lots cannot take trucks out. The week's tonnes and trucks do not apply.
+  lotesHoy(sinSalida) {
+    if (!this.cargado) return;
+    for (const l of this.mundo.lotes) {
+      const el = this.marcas.get(l.id);
+      const cortado = sinSalida.has(l.id);
+      el.classList.remove('listo', 'embolsado', 'con-camiones');
+      el.classList.toggle('sin-salida', cortado);
+      el.querySelector('small').textContent = cortado ? 'sin salida' : '';
+    }
+  }
+
+  // The route of a lot drawn without moving the camera (null removes it).
+  dibujarRuta(ruta) {
+    if (!this.cargado) return;
+    const coords = ruta && geometriaRuta(this.mundo.grafo, this.mundo.acopioNodo, ruta, this.mundo.geometrias);
+    this.map.getSource('ruta')?.setData({ type: 'FeatureCollection', features: coords ? [linea(coords)] : [] });
+  }
+
   // Active trips: the route as a dashed line and a truck icon that goes empty, loads and comes back loaded.
   camiones(estado, t) {
     if (!this.cargado) return;
@@ -300,7 +321,7 @@ export class Mapa {
   // so the road or the route being shown never ends up under the card.
   // The floating AI window covers the right side of the map: `huecoDerecha()` says how many pixels.
   #margen(base = 70) {
-    const ficha = this.control.seleccion && !this.control.hoy;
+    const ficha = this.control.seleccion;
     const ancho = this.map.getContainer().clientWidth;
     const hueco = this.huecoDerecha?.() ?? 0;
     const conFicha = ficha && ancho >= 640;
@@ -379,7 +400,16 @@ export class Mapa {
 
   enfocarLote(id) {
     const lote = this.mundo.lotes.find((l) => l.id === id);
-    const ruta = this.mundo.ruta(this.mundo.real, lote, this.control.h, this.control.decisionesEn(this.control.h).evitar[id]);
+    const p = this.control.hoy?.pronostico;
+    const ruta = p
+      ? p.ruta(lote, p.rango(this.momentoHoy())[0])
+      : this.mundo.ruta(this.mundo.real, lote, this.control.h, this.control.decisionesEn(this.control.h).evitar[id]);
+    // In "Hoy" a lot that is cut at some point of the moment gets no route.
+    if (p && p.horasSinSalida(lote, this.momentoHoy()).length) {
+      this.quitarRuta();
+      if (this.cargado) this.map.flyTo({ center: [lote.lon, lote.lat], zoom: 11.6, duration: 1400 });
+      return;
+    }
     if (ruta) return this.enfocarRuta(ruta);
     this.quitarRuta();
     if (!this.cargado) return;
