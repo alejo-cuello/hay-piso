@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hay piso? — Arteaga</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#0f1828; --card:#152033; --card2:#1a2638; --line:#243247;
+    --text:#e6edf6; --muted:#8a9bb3; --green:#2ecc8f; --green2:#22b07a; --red:#ff4d6a; --yellow:#f5c542; --blue:#3b9cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+
+  /* ---------- Header ---------- */
+  header{display:flex;align-items:center;gap:22px;min-height:92px;padding:0 18px;border-bottom:1px solid var(--line);background:#0c1424}
+  .brand{display:flex;align-items:center;gap:10px}
+  .light{display:flex;flex-direction:column;gap:3px;background:#1b2537;padding:4px 3px;border-radius:6px}
+  .light i{width:10px;height:10px;border-radius:50%;display:block}
+  .brand h1{font-size:22px;font-weight:700}
+  .brand small{display:block;color:var(--muted);font-size:13px}
+  .when b{font-size:20px;font-weight:700;margin-right:76px}
+  .when .clock{font-size:26px;font-weight:700}
+  .when p{color:var(--blue);font-size:14px;margin-top:4px}
+  .controls{display:flex;flex-direction:column;gap:6px}
+  .controls .row{display:flex;gap:8px}
+  .btn{background:#151f31;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:17px;white-space:nowrap}
+  .btn.primary{background:var(--green);color:#06291b;font-weight:700;border-color:var(--green)}
+  .controls small{color:var(--muted);font-size:14px}
+  .kpis{display:flex;gap:10px;margin-left:auto}
+  .kpi{background:#131d2e;border:1px solid var(--line);border-radius:10px;padding:8px 16px;width:164px}
+  .kpi span{font-size:13px;color:var(--muted)}
+  .kpi strong{display:block;font-size:24px;font-weight:700;line-height:1.2}
+  .kpi em{font-style:normal;font-size:13px;color:var(--muted)}
+  .collapse{flex:none;width:36px;height:36px;border-radius:8px;background:#151f31;border:1px solid var(--line)}
+
+  /* ---------- Body ---------- */
+  .main{display:grid;grid-template-columns:365px minmax(0,1fr) 460px;min-height:0}
+  aside.left{border-right:1px solid var(--line);padding:12px 12px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+  .ai-note{display:flex;align-items:flex-start;gap:10px;padding:4px 4px 0}
+  .ai-note .spark{color:var(--green);font-size:16px}
+  .ai-note b{font-size:14px}
+  .ai-note small{display:block;color:var(--muted);font-size:13px}
+  .ai-note .back{flex:none;margin-left:auto;width:34px;height:34px;border-radius:8px;background:#151f31;border:1px solid var(--line)}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0}
+  .group-h{display:flex;align-items:center;gap:10px;padding:14px 14px;background:#1b2840}
+  .group-h h3{font-size:20px;font-weight:600}
+  .group-h small{color:var(--muted);font-size:13px;white-space:nowrap}
+  .group-h .ic{margin-left:auto;color:var(--muted);display:flex;gap:18px}
+  .list{overflow-y:auto;padding:0 6px}
+  .contact{display:flex;align-items:center;gap:14px;padding:12px 8px;border-bottom:1px solid var(--line)}
+  .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+  .contact b{font-weight:500;font-size:18px;display:block}
+  .contact small{color:var(--muted);font-size:14px}
+
+  /* ---------- Center / map ---------- */
+  .center{display:grid;grid-template-rows:minmax(0,1fr) 130px;min-height:0;min-width:0;position:relative}
+  .map{position:relative;overflow:hidden;background:#0b1220;container-type:size}
+  /* The drawing keeps its 1090 x 612 proportion and covers the map box (like the SVG "slice"), so the roads
+     and the labels share the same coordinates at any size. On small screens it can be dragged. */
+  .viewport{position:absolute;inset:0;overflow:hidden;scrollbar-width:none}
+  .viewport::-webkit-scrollbar{display:none}
+  .stage{position:relative;width:max(100cqw,calc(100cqh * 1090 / 612));height:max(100cqh,calc(100cqw * 612 / 1090));
+    font-size:clamp(9px,max(1.284cqw,2.288cqh),15px)} /* 14px when the drawing is 1090 px wide */
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .legend{position:absolute;top:14px;left:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;max-width:calc(100% - 28px);background:#0f1828;border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:15px;z-index:3}
+  .legend i{display:inline-block;width:20px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .legend .muted{color:var(--muted);font-size:13px}
+  .lot{position:absolute;display:flex;align-items:center;gap:.57em;background:#1a1420;border:1.5px solid var(--red);border-radius:.5em;padding:.36em .64em .36em .43em;min-width:10.15em;z-index:2;box-shadow:0 2px 6px #0008}
+  .lot.ok{border-color:#2b3a52;background:#141e2e;min-width:8.43em}
+  .lot .ico{width:1.87em;height:1.87em;border-radius:50%;display:grid;place-items:center;background:#7a1f33;color:#ff8da1;font-size:1.07em;flex:none}
+  .lot.ok .ico{background:#0f5a3c;color:#6cf0b4}
+  .lot b{font-size:1em;display:block}
+  .lot .bar{height:3px;background:#3a2a36;border-radius:2px;margin:3px 0}
+  .lot.ok .bar{background:var(--green)}
+  .lot small{font-size:.86em;color:var(--red);white-space:nowrap}
+  .lot.ok small{color:var(--muted)}
+  .tag{position:absolute;background:#0d1626;border:1px solid #c9d3e0;color:#fff;font-size:.86em;font-weight:700;padding:1px .42em;border-radius:3px;z-index:1;white-space:nowrap}
+  .town{position:absolute;color:#93a3ba;font-size:.93em;z-index:1;white-space:nowrap}
+  .acopio{position:absolute;background:#fff;color:#111;font-weight:700;font-size:.93em;padding:2px 6px;border-radius:4px;z-index:1}
+  .hint-wrap{position:absolute;left:12px;right:12px;bottom:42px;display:flex;justify-content:center;align-items:center;gap:8px;z-index:3;pointer-events:none}
+  .hint-wrap > *{pointer-events:auto}
+  .hint{min-width:0;background:#0d1626;border:1px solid #6aa8ff;border-radius:22px;padding:11px 20px;font-size:15px;text-align:center}
+  .hint b{color:#6aa8ff}
+  .hint-x{flex:none;width:32px;height:32px;border-radius:50%;background:#0d1626;border:1px solid var(--line)}
+  .zoom{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;background:#0f1828;border:1px solid var(--line);border-radius:6px;z-index:3}
+  .zoom button{width:36px;height:36px;background:none;border:none;font-size:22px}
+  .zoom button+button{border-top:1px solid var(--line)}
+  .attrib{position:absolute;left:14px;bottom:8px;max-width:calc(100% - 80px);color:var(--muted);font-size:12px;z-index:3}
+
+  /* timeline */
+  .timeline{border-top:1px solid var(--line);display:grid;grid-template-columns:60px minmax(0,1fr);background:#0d1524}
+  .timeline .tbtn{margin:12px 0 0 10px;width:34px;height:34px;border-radius:8px;background:#151f31;border:1px solid var(--line)}
+  .tl{position:relative}
+  .days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:100%}
+  .day{border-left:1px solid #1c2738;padding:4px 6px;font-size:13px;color:var(--muted);position:relative;white-space:nowrap;overflow:hidden}
+  .day:nth-child(odd){background:#111a2b}
+  .day.cur{color:#fff}
+  .dot{position:absolute;top:24px;left:29.4%;width:10px;height:10px;border-radius:50%;background:#e8eef7}
+  .dot.dim{background:#55637a}
+  .strip{position:absolute;left:0;right:10px;bottom:10px;height:16px;border-radius:2px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green) 31%,var(--yellow) 32%,var(--yellow) 37%,#e23a55 38%,#4a1d2c 60%,#2d2a35 100%)}
+  /* Rain bars: positions and widths in % of the week, so they stay on their hours at any width. */
+  .rain{position:absolute;bottom:30px;height:50px;display:flex;align-items:flex-end;gap:1px}
+  .rain i{flex:1;min-width:1px;background:var(--blue);display:block}
+  .rain.antes{left:31.3%;width:5.3%}
+  .rain.despues{left:37.7%;width:7.6%}
+  .rain.despues i{opacity:.55}
+  .now{position:absolute;top:22px;bottom:2px;left:36.9%;width:2px;background:#fff}
+
+  /* ---------- Right / AI ---------- */
+  aside.right{border-left:1px solid var(--line);display:flex;flex-direction:column;background:#0f1828;min-height:0}
+  .rh{display:flex;align-items:center;gap:10px;padding:16px 18px}
+  .rh h2{font-size:20px;font-weight:700;flex:none}
+  .rh small{margin-left:auto;color:var(--muted);font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rh button{flex:none;width:34px;height:34px;border-radius:8px;background:#151f31;border:1px solid var(--line)}
+  .msgs{flex:1;overflow-y:auto;padding:4px 16px}
+  .msg{background:#152236;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;line-height:1.45}
+  .msg h4{color:#5fb0ff;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+  .msg p+p{margin-top:12px}
+  .chips{display:flex;gap:8px;padding:12px 16px 8px;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:15px}
+  .composer{display:flex;gap:8px;padding:6px 16px 16px}
+  .composer input{flex:1;min-width:0;background:#121c2c;border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--text);font-size:17px}
+  .composer button{flex:none;width:50px;border-radius:8px;border:none;background:var(--green);color:#06291b;font-size:20px}
+
+  /* ---------- Responsive ---------- */
+  /* Large laptops: everything a little tighter. */
+  @media (max-width:1600px){
+    header{gap:16px;padding:0 14px}
+    .when b{font-size:18px;margin-right:24px}
+    .when .clock{font-size:24px}
+    .btn{font-size:15px;padding:9px 12px}
+    .kpi{width:140px;padding:8px 12px}
+    .kpi strong{font-size:21px}
+    .main{grid-template-columns:310px minmax(0,1fr) 390px}
+    .group-h h3{font-size:18px}
+    .contact b{font-size:16px}
+    .av{width:42px;height:42px}
+    .rh h2{font-size:18px}
+    .msg{font-size:16px}
+  }
+  /* The header goes to two rows: name, date and button on top; controls and counters below. */
+  @media (max-width:1500px){
+    header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand when collapse" "controls kpis kpis";gap:10px 20px;padding:10px 14px}
+    .brand{grid-area:brand}
+    .when{grid-area:when}
+    .controls{grid-area:controls}
+    .kpis{grid-area:kpis;margin-left:0;justify-self:end}
+    .collapse{grid-area:collapse}
+  }
+  @media (max-width:1360px){
+    .main{grid-template-columns:280px minmax(0,1fr) 340px}
+    .msg{font-size:15px}
+    .chip{font-size:14px}
+    .composer input{font-size:16px}
+  }
+  /* Tablets: the map takes the full width; the AI and the phones go below it, side by side. */
+  @media (max-width:1100px){
+    body{overflow-x:hidden;overflow-y:auto}
+    .app{height:auto;min-height:100vh}
+    .main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"center center" "right left"}
+    .center{grid-area:center;grid-template-rows:auto 130px}
+    .map{aspect-ratio:1090/612;max-height:75vh} /* the whole drawing, without cropping */
+    aside.right{grid-area:right;height:600px;border-left:0;border-top:1px solid var(--line)}
+    aside.left{grid-area:left;height:600px;border-right:0;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+    .viewport{overflow:auto}
+  }
+  @media (max-width:960px){
+    header{grid-template-areas:"brand when collapse" "controls controls controls" "kpis kpis kpis"}
+    .kpis{justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .kpi{width:auto;min-width:0}
+  }
+  /* Phones: one column. Map, timeline, AI, then the phones. */
+  @media (max-width:700px){
+    header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand collapse" "when when" "controls controls" "kpis kpis";gap:10px;padding:12px 16px}
+    .brand h1{font-size:19px}
+    .brand small{font-size:12px}
+    .when b{font-size:16px;margin-right:10px}
+    .when .clock{font-size:20px}
+    .when p{font-size:13px}
+    .controls .row{flex-wrap:wrap;gap:6px}
+    .btn{font-size:14px;padding:8px 10px}
+    .controls small{font-size:12.5px}
+    .kpis{gap:6px}
+    .kpi{padding:6px 8px}
+    .kpi span,.kpi em{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kpi strong{font-size:17px}
+    .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"center" "right" "left"}
+    .center{height:auto;grid-template-rows:auto 104px}
+    .map{aspect-ratio:auto;height:62vh;height:62svh;min-height:320px;max-height:520px}
+    aside.right,aside.left{height:auto;border-left:0}
+    aside.right .msgs{flex:none}
+    .rh{padding:14px 16px}
+    .rh small{font-size:12px}
+    .msg{font-size:15px;padding:12px 14px}
+    .group{flex:none;height:380px}
+    .legend{top:10px;left:10px;max-width:calc(100% - 20px);gap:4px 10px;padding:6px 10px;font-size:12px}
+    .legend i{width:14px;margin-right:4px}
+    .legend .unit{display:none}
+    .hint-wrap{left:10px;right:52px;bottom:46px;gap:6px}
+    .hint{font-size:13px;padding:8px 14px;border-radius:16px}
+    .hint-x{width:28px;height:28px}
+    .attrib{left:10px;bottom:6px;max-width:calc(100% - 66px);font-size:9.5px}
+    .zoom{right:10px;bottom:10px}
+    .zoom button{width:32px;height:32px;font-size:19px}
+    .timeline{grid-template-columns:44px minmax(0,1fr)}
+    .timeline .tbtn{margin:10px 0 0 6px;width:30px;height:30px}
+    .day{font-size:11px;padding:3px}
+    .dot{top:20px;width:8px;height:8px}
+    .rain{bottom:24px;height:38px}
+    .strip{bottom:8px;height:12px}
+    .now{top:18px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="light"><i style="background:#ff4d6a"></i><i style="background:#f5c542"></i><i style="background:#2ecc8f"></i></div>
+    <div><h1>¿Hay piso?</h1><small>Arteaga · datos reales</small></div>
+  </div>
+  <div class="when">
+    <div><b>Sábado 30 de agosto</b><span class="clock">23:00</span></div>
+    <p>Llueve en Arteaga: 13,5 mm en la última hora, 54,8 en 24 horas</p>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <button class="btn">▶ Reproducir</button>
+      <button class="btn primary">Siguiente evento →</button>
+      <button class="btn">Hoy</button>
+      <button class="btn">Reiniciar</button>
+      <button class="btn">Velocidad 1×</button>
+    </div>
+    <small>Próximo: Lunes 1 · Dejó de llover</small>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>En riesgo</span><strong style="color:var(--red)">5.790 t</strong><em>a ritmo normal</em></div>
+    <div class="kpi"><span>Salieron a tiempo</span><strong style="color:var(--green)">2.460 t</strong></div>
+    <div class="kpi"><span>Embolsadas</span><strong style="color:#4aa8ff">0 t</strong><em>11 lotes sin salida</em></div>
+  </div>
+  <button class="collapse">︿</button>
+</header>
+
+<div class="main">
+  <!-- LEFT -->
+  <aside class="left">
+    <div class="ai-note">
+      <span class="spark">✦</span>
+      <div><b>La IA escribe estos mensajes sola.</b><small>WhatsApp simulado</small></div>
+      <button class="back">‹</button>
+    </div>
+    <div class="group">
+      <div class="group-h"><h3>Camioneros</h3><small>12 contactos ·...</small><span class="ic">⋮ <span>︿</span></span></div>
+      <div class="list" id="camioneros"></div>
+    </div>
+    <div class="group">
+      <div class="group-h"><h3>Productores</h3><small>14 contactos ·...</small><span class="ic">⋮ <span>︿</span></span></div>
+      <div class="list" id="productores"></div>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <section class="center">
+    <div class="map" id="map">
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage">
+          <svg id="roads" viewBox="0 0 1090 612" preserveAspectRatio="xMidYMid slice"></svg>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Se pasa <b>0%</b></span>
+        <span><i style="background:var(--yellow)"></i>Dudoso <b>5%</b></span>
+        <span><i style="background:var(--red)"></i>Cortado <b>95%</b></span>
+        <span class="muted unit">% de km de tierra</span>
+        <span><i style="background:#fff"></i>Asfalto</span>
+        <span><i style="background:#56657d;height:3px"></i>Calles de pueblo</span>
+        <span class="muted">‹</span>
+      </div>
+      <div class="hint-wrap">
+        <div class="hint">👆 <b>Tocá cualquier camino</b> para ver cuánta agua retiene y por qué está de ese color</div>
+        <button class="hint-x">⌄</button>
+      </div>
+      <div class="zoom"><button>+</button><button>−</button></div>
+      <div class="attrib">Caminos y cursos de agua © colaboradores de OpenStreetMap · Clima: Open-Meteo · Acopio, lotes y camiones ficticios ‹</div>
+    </div>
+    <div class="timeline">
+      <div><button class="tbtn">⌄</button></div>
+      <div class="tl">
+        <div class="days">
+          <div class="day">Jue 28<span class="dot"></span></div>
+          <div class="day">Vie 29<span class="dot"></span></div>
+          <div class="day cur">Sáb 30<span class="dot" style="left:38.6%"></span><span class="dot" style="left:51%"></span><span class="dot" style="left:63.4%"></span></div>
+          <div class="day">Dom 31</div>
+          <div class="day">Lun 1<span class="dot dim"></span></div>
+          <div class="day">Mar 2</div>
+          <div class="day">Mié 3</div>
+          <div class="day">Jue 4<span class="dot dim" style="left:auto;right:23.2%"></span></div>
+        </div>
+        <div class="rain antes" id="rain"></div>
+        <div class="strip"></div>
+        <div class="now"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT -->
+  <aside class="right">
+    <div class="rh"><h2>IA del acopio</h2><small>Sin modelo: textos de respaldo</small><button>›</button></div>
+    <div class="msgs">
+      <div class="msg">
+        <h4>SEMANA DEL 28 DE AGOSTO DE 2025</h4>
+        <p>Soy la IA del acopio. Esta es una semana real: el temporal del 30 y 31 de agosto de 2025 alrededor de Arteaga, con la lluvia y los pronósticos de esos días.</p>
+        <p>Hay 8.250 t en 14 lotes y 12 camiones. Los colores del mapa salen de reglas fijas; yo leo ese estado, aviso y opero el plan.</p>
+        <p>Tocá "Siguiente evento" o la flecha derecha para recorrer la semana. En cualquier momento podés tocar un camino del mapa: te muestro cuántos milímetros de agua retiene y por qué está de ese color. También podés tocar un lote, saltar a otra hora en la franja de abajo, o pedirme algo acá.</p>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip">¿Qué saco primero?</button>
+      <button class="chip">¿Puedo sacar 300 toneladas del lote de Pérez?</button>
+    </div>
+    <div class="composer"><input placeholder="Pedile algo a la IA..."><button>➤</button></div>
+  </aside>
+</div>
+</div>
+
+<script>
+/* ---- Contacts ---- */
+const colors={R:"#14b884",M:"#2aa4dc",H:"#f0506e",D:"#9b7ce8",P:"#14b884",G:"#2aa4dc",B:"#f0506e",T:"#9b7ce8",
+  F:"#e8973a",S:"#14b884",V:"#2aa4dc",L:"#f0506e",J:"#9b7ce8",C:"#e8973a",A:"#14b884",E:"#2aa4dc",N:"#f0506e",O:"#9b7ce8",Z:"#e8973a"};
+const camioneros=["Rubén","Marcelo","Hugo","Daniel","Sergio","Luis","Jorge","Carlos","Alberto","Fabián","Néstor","Oscar"]
+  .map((n,i)=>[n,`Camión ${i+1} · 30 t`]);
+const lots=[
+  ["Pérez",340,325,720,0],["Giménez",528,129,930,1],["Bertero",653,312,540,1],["Tosello",723,154,330,0],
+  ["Gallo",357,122,780,0],["Sosa",642,116,420,0],["Rinaldi",577,177,990,1],["Ferrero",451,242,480,0],
+  ["Zanetti",505,275,600,0],["Rios",682,245,540,0],["Vignolo",758,307,630,0],["Peralta",537,327,300,0],
+  ["Marconi",510,372,360,0],["Galutto",603,397,630,0]];
+const productores=lots.map(l=>[l[0],`Lote de ${l[3]} t · ${l[0]==="Giménez"?"con":"sin"} silobolsa`]);
+function fill(id,arr){document.getElementById(id).innerHTML=arr.map(([n,s])=>
+  `<div class="contact"><div class="av" style="background:${colors[n[0]]||'#14b884'}">${n[0]}</div><div><b>${n}</b><small>${s}</small></div></div>`).join("");}
+fill("camioneros",camioneros);fill("productores",productores);
+
+/* ---- Map (generated road network) ---- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const svg=document.getElementById("roads");const NS="http://www.w3.org/2000/svg";
+const add=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e;};
+const cx=590,cy=330,rx=330,ry=300;
+const inside=(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1+rnd()*0.15;
+// rivers
+["M560 60 C600 140 640 200 700 240 S800 300 900 320","M380 420 C450 470 520 520 610 560 S760 600 880 600","M720 520 C780 560 820 580 900 610"]
+  .forEach(d=>add("path",{d,stroke:"#2a6fb8",fill:"none","stroke-width":2,opacity:.8}));
+// dirt road grid (mostly red, some yellow)
+for(let gx=200;gx<1000;gx+=14){for(let gy=30;gy<620;gy+=14){
+  const x=gx+(rnd()-.5)*10,y=gy+(rnd()-.5)*10;if(!inside(x,y))continue;
+  const r=rnd();if(r<.35)continue;
+  const horiz=rnd()<.5,len=10+rnd()*22,ang=(horiz?0:Math.PI/2)+(rnd()-.5)*.5;
+  const x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len;
+  const col=rnd()<.05?"#f5c542":"#e8354f";
+  add("line",{x1:x,y1:y,x2,y2,stroke:col,"stroke-width":1.6,opacity:.85});
+}}
+// longer yellow / grey lines
+for(let i=0;i<14;i++){const x=300+rnd()*560,y=80+rnd()*480;
+  add("line",{x1:x,y1:y,x2:x+(rnd()-.5)*160,y2:y+(rnd()-.5)*160,stroke:rnd()<.6?"#f5c542":"#56657d","stroke-width":2});}
+// highways (white)
+["M330 180 L780 210","M230 410 L560 560 L660 600","M360 175 L360 470","M500 300 L540 612","M720 60 L700 200",
+ "M640 470 L760 470","M420 120 L520 140","M200 400 L560 410"]
+  .forEach(d=>add("path",{d,stroke:"#f2f4f8",fill:"none","stroke-width":2.6}));
+
+// Labels go on the same stage as the drawing, in % of its 1090 x 612 coordinates, so they stay on their roads.
+const stage=document.getElementById("stage");
+const W=1090,H=612;
+const place=(el,x,y)=>{el.style.left=(x/W*100)+"%";el.style.top=(y/H*100)+"%";stage.appendChild(el);};
+const mk=(cls,html)=>{const e=document.createElement("div");e.className=cls;e.innerHTML=html;return e;};
+[["RP 15",718,52],["RPS 244",552,107],["RP 234-S",640,110],["RP 6",330,170],["RP 6",515,207],["RP 23-S",768,200],
+ ["RP 12",375,266],["RP 12",350,392],["RP 8-S",796,353],["RP 31-S",511,438],["RP 6-S",628,441],["RP 8-S",698,451],["RP 93",493,509]]
+ .forEach(([t,x,y])=>place(mk("tag",t),x,y));
+[["Los Surgentes",400,208],["Cruz Alta",573,227],["Los Nogales",728,350],["Equillo",848,352],["Las Cuatro Esquinas",484,455],["Hansen",661,461]]
+ .forEach(([t,x,y])=>place(mk("town",t),x,y));
+place(mk("acopio","Acopio"),593,260);
+lots.forEach(([n,x,y,t,ok])=>place(mk("lot"+(ok?" ok":""),
+  `<span class="ico">⚘</span><div><b>${n}</b><div class="bar"></div><small>${ok?"listo":t+" t · sin salida"}</small></div>`),x,y));
+
+/* ---- Map viewport: starts centred, like the "slice" crop; on small screens it can be dragged ---- */
+const viewport=document.getElementById("viewport");
+const centrar=()=>{viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2;};
+new ResizeObserver(centrar).observe(viewport);
+
+/* ---- Rain bars (heights over a 50 px scale, so they shrink with the timeline) ---- */
+const rain=document.getElementById("rain");
+[30,8,22,16,5,12,4,6,9,10,3,8,14,50].forEach(h=>{const i=document.createElement("i");i.style.height=(h/50*100)+"%";rain.appendChild(i);});
+const after=document.createElement("div");after.className="rain despues";
+for(let k=0;k<20;k++){const i=document.createElement("i");i.style.height="36%";after.appendChild(i);}
+document.querySelector(".tl").appendChild(after);
+</script>
+</body>
+</html>

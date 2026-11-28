@@ -285,11 +285,17 @@ export class Mapa {
   // ---- Camera
   // While the detail card is open (bottom left of the map) the framing leaves that corner free,
   // so the road or the route being shown never ends up under the card.
+  // The floating AI window covers the right side of the map: `huecoDerecha()` says how many pixels.
   #margen(base = 70) {
     const ficha = this.control.seleccion && !this.control.hoy;
     const ancho = this.map.getContainer().clientWidth;
-    if (!ficha || ancho < 640) return base;
-    return { top: base + 30, right: base, bottom: base, left: Math.min(410, ancho * 0.52) };
+    const hueco = this.huecoDerecha?.() ?? 0;
+    const conFicha = ficha && ancho >= 640;
+    if (!conFicha && !hueco) return base;
+    const left = conFicha ? Math.min(410, ancho * 0.52) : base;
+    // The two sides never eat the whole map: at least 220 px stay free for the framing.
+    const right = Math.max(0, Math.min(base + hueco, ancho - left - 220));
+    return { top: conFicha ? base + 30 : base, right, bottom: base, left };
   }
 
   #encuadrar(coords, opciones = {}) {
@@ -302,7 +308,8 @@ export class Mapa {
 
   enfocarZona() {
     if (!this.cargado) return;
-    this.map.fitBounds(this.limites, { padding: 24, duration: 1400 });
+    const hueco = this.huecoDerecha?.() ?? 0;
+    this.map.fitBounds(this.limites, { padding: { top: 24, right: 24 + hueco, bottom: 24, left: 24 }, duration: 1400 });
   }
 
   #resaltarTramo(k) {

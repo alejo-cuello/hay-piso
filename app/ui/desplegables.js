@@ -2,13 +2,19 @@
 // map can take the room. Only the drawing changes: the engine, the clock, the phones and the AI keep
 // working while a block is folded, and never know it is.
 //
-// - The two side columns (phones and AI) fold into a narrow strip that counts what arrived meanwhile.
-// - When the AI waits for an answer that lives in a folded block (approve the plan, the truck driver's
-//   buttons), that block unfolds by itself.
-// - Each viewer's choice is remembered in this browser. The road card always opens unfolded.
+// - Everything starts closed, except the AI window.
+// - The phones column folds into a narrow strip that counts what arrived meanwhile.
+// - The AI is a floating window that starts open. Closed, it leaves a floating button that calls for
+//   attention and counts the unread messages.
+// - When the AI waits for an answer that lives in a closed block (approve the plan, the truck driver's
+//   buttons), that block opens by itself.
+// - What each viewer opens with a click is remembered in this browser. The AI window always starts
+//   open and the road card always starts closed.
 
-const GUARDADO = 'hay-piso.plegados';
+const GUARDADO = 'hay-piso.abiertos';
 const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>';
+const CRUZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>';
+const CHISPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
 const $ = (s, raiz = document) => raiz.querySelector(s);
 
 function leerGuardado() {
@@ -16,7 +22,7 @@ function leerGuardado() {
     const v = JSON.parse(localStorage.getItem(GUARDADO) ?? '[]');
     return new Set(Array.isArray(v) ? v : []);
   } catch {
-    return new Set(); // private window or blocked storage: everything starts unfolded
+    return new Set(); // private window or blocked storage: everything starts closed
   }
 }
 
@@ -42,12 +48,11 @@ export class Desplegables {
       },
       { clave: 'camioneros', nombre: 'el teléfono de los camioneros', sentido: 'arriba', padre: 'chats', pide: () => !!$('.wa-respuestas', camionero), observar: [camionero] },
       { clave: 'productores', nombre: 'el teléfono de los productores', sentido: 'arriba', padre: 'chats', pide: () => !!$('.wa-respuestas', productor), observar: [productor] },
-      { clave: 'franja', nombre: 'la franja de la semana', sentido: 'abajo', lugar: (el) => ({ antes: el.firstChild }), etiqueta: 'Semana: lluvia por hora y color de los caminos' },
+      { clave: 'franja', nombre: 'la franja de la semana', sentido: 'abajo', lugar: (el) => ({ padre: $('.franja-lado', el), antes: $('.franja-dias', el) }), etiqueta: 'Hoy y los días siguientes: lluvia y color de los caminos' },
       {
-        clave: 'ia', nombre: 'el panel de la IA', sentido: 'derecha', lugar: (el) => ({ padre: $('header', el) }),
-        riel: 'IA del acopio', contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
+        clave: 'ia', nombre: 'el panel de la IA', lugar: (el) => ({ padre: $('header', el) }),
+        flotante: 'IA del acopio', recordar: false, abierto: true, contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
       },
-      { clave: 'leyenda', nombre: 'la leyenda', sentido: 'izquierda', chico: true },
       { clave: 'momento', nombre: 'el cartel del momento', sentido: 'derecha', chico: true, redibuja: true },
       { clave: 'rutas', nombre: 'la referencia de las rutas', sentido: 'derecha', chico: true, etiqueta: 'Rutas' },
       {
@@ -60,12 +65,17 @@ export class Desplegables {
       { clave: 'invitacion', nombre: 'la invitación', sentido: 'abajo', chico: true },
       { clave: 'creditos', nombre: 'los créditos', sentido: 'izquierda', chico: true, etiqueta: 'Fuentes' },
     ];
-    const guardado = leerGuardado();
-    for (const d of definiciones) this.#registrar({ ...d, el: $(`[data-plegable="${d.clave}"]`) }, guardado);
+    const abiertos = leerGuardado();
+    for (const d of definiciones) this.#registrar({ ...d, el: $(`[data-plegable="${d.clave}"]`) }, abiertos);
 
-    // A new road or lot on the card, picked by the visitor or shown by the AI, has to be seen.
+    // Every new card (a road or a lot) starts closed too: its title shows what was selected.
     control.on('seleccion', (sel) => {
-      if (sel) this.fijar('ficha', false);
+      if (sel) this.fijar('ficha', true);
+    });
+
+    // Escape closes the floating AI window.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.plegado('ia')) this.fijar('ia', true);
     });
   }
 
@@ -73,13 +83,15 @@ export class Desplegables {
     return !!this.bloques.get(clave)?.plegado;
   }
 
-  fijar(clave, plegado, { guardar = true } = {}) {
+  // guardar: true only for the viewer's own clicks. What opens by itself is not remembered.
+  fijar(clave, plegado, { guardar = false } = {}) {
     const b = this.bloques.get(clave);
     if (!b) return;
     b.plegado = plegado;
     b.el.classList.toggle('plegado', plegado);
     document.body.classList.toggle(`plegado-${clave}`, plegado);
-    const texto = `${plegado ? 'Desplegar' : 'Plegar'} ${b.nombre}`;
+    const verbos = b.flotante ? ['Abrir', 'Cerrar'] : ['Desplegar', 'Plegar'];
+    const texto = `${verbos[plegado ? 0 : 1]} ${b.nombre}`;
     b.boton.setAttribute('aria-expanded', String(!plegado));
     b.boton.setAttribute('aria-label', texto);
     b.boton.title = texto;
@@ -87,10 +99,15 @@ export class Desplegables {
       b.base = b.contar();
       this.#contar(b);
     }
-    if (guardar && b.recordar) this.#guardar();
+    // Messages written while the window was closed could not scroll it: show the latest one.
+    if (b.flotante && !plegado) {
+      const lista = $('[data-mensajes]', b.el);
+      lista.scrollTop = lista.scrollHeight;
+    }
+    if (guardar && b.recordar) this.#guardar(b);
   }
 
-  #registrar(d, guardado) {
+  #registrar(d, abiertos) {
     const { el } = d;
     if (!el) return;
     const b = { recordar: true, sentido: 'abajo', ...d, plegado: false, base: 0, pedia: false };
@@ -99,10 +116,10 @@ export class Desplegables {
     b.boton.type = 'button';
     b.boton.className = d.chico ? 'plegar chico' : 'plegar';
     b.boton.dataset.sentido = b.sentido;
-    b.boton.innerHTML = FLECHA;
+    b.boton.innerHTML = d.flotante ? CRUZ : FLECHA;
     b.boton.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.fijar(b.clave, !b.plegado);
+      this.fijar(b.clave, !b.plegado, { guardar: true });
     });
 
     if (d.etiqueta) {
@@ -129,9 +146,21 @@ export class Desplegables {
       b.riel.querySelector('.riel-titulo').textContent = d.riel;
       b.riel.setAttribute('aria-label', `Desplegar ${b.nombre}`);
       b.riel.title = `Desplegar ${b.nombre}`;
-      b.riel.addEventListener('click', () => this.fijar(b.clave, false));
+      b.riel.addEventListener('click', () => this.fijar(b.clave, false, { guardar: true }));
       b.aviso = b.riel.querySelector('.riel-aviso');
       el.appendChild(b.riel);
+    }
+
+    // The floating button lives outside the block, which is hidden while closed.
+    if (d.flotante) {
+      b.riel = document.createElement('button');
+      b.riel.type = 'button';
+      b.riel.className = 'flotante-ia';
+      b.riel.innerHTML = `<span class="flotante-icono">${CHISPA}</span><span class="flotante-texto"><b></b><small>Preguntale o mirá sus avisos</small></span><span class="riel-aviso" hidden></span>`;
+      b.riel.querySelector('b').textContent = d.flotante;
+      b.riel.addEventListener('click', () => this.fijar(b.clave, false));
+      b.aviso = b.riel.querySelector('.riel-aviso');
+      document.body.appendChild(b.riel);
     }
 
     if (d.observar) {
@@ -140,7 +169,7 @@ export class Desplegables {
     }
 
     this.bloques.set(b.clave, b);
-    this.fijar(b.clave, b.recordar && guardado.has(b.clave), { guardar: false });
+    this.fijar(b.clave, !(b.abierto || (b.recordar && abiertos.has(b.clave))));
   }
 
   // The strip of a folded column counts the messages that arrived since it was folded.
@@ -151,7 +180,10 @@ export class Desplegables {
     const n = total - b.base;
     b.aviso.hidden = !n;
     b.aviso.textContent = n;
-    b.riel.title = n ? `Desplegar ${b.nombre} · ${n} ${n === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : `Desplegar ${b.nombre}`;
+    const abrir = `${b.flotante ? 'Abrir' : 'Desplegar'} ${b.nombre}`;
+    b.riel.title = n ? `${abrir} · ${n} ${n === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : abrir;
+    b.riel.setAttribute('aria-label', b.riel.title);
+    b.riel.classList.toggle('con-aviso', n > 0);
   }
 
   // Something changed inside a block: update the counter, and unfold it if the AI waits for an answer there.
@@ -167,10 +199,12 @@ export class Desplegables {
     }
   }
 
-  #guardar() {
+  #guardar(b) {
     try {
-      const lista = [...this.bloques.values()].filter((b) => b.recordar && b.plegado).map((b) => b.clave);
-      localStorage.setItem(GUARDADO, JSON.stringify(lista));
+      const abiertos = leerGuardado();
+      if (b.plegado) abiertos.delete(b.clave);
+      else abiertos.add(b.clave);
+      localStorage.setItem(GUARDADO, JSON.stringify([...abiertos]));
     } catch {
       // Storage blocked: the choice simply is not remembered.
     }

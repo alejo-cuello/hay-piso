@@ -50,14 +50,6 @@
     <section class="centro">
       <div class="mapa-caja">
         <div id="mapa"></div>
-        <div class="leyenda" data-plegable="leyenda">
-          <span><i class="v"></i>Se pasa <b data-pct-verde>100%</b></span>
-          <span><i class="a"></i>Dudoso <b data-pct-amarillo>0%</b></span>
-          <span><i class="r"></i>Cortado <b data-pct-rojo>0%</b></span>
-          <em>% de km de tierra</em>
-          <span class="sep"><i class="asf"></i>Asfalto</span>
-          <span><i class="cal"></i>Calles de pueblo</span>
-        </div>
         <div class="momento" data-momento data-plegable="momento" hidden></div>
         <div class="rutas-clave" data-rutas-clave data-plegable="rutas" hidden><span><i class="vieja"></i>Ruta habitual, cortada</span><span><i class="nueva"></i>Ruta alternativa</span></div>
         <div class="ficha" data-ficha data-plegable="ficha" hidden></div>
@@ -70,6 +62,11 @@
         <div class="creditos" data-plegable="creditos">Caminos y cursos de agua © colaboradores de OpenStreetMap · Clima: Open-Meteo · Acopio, lotes y camiones ficticios</div>
       </div>
       <div class="franja-caja" data-plegable="franja">
+        <div class="franja-lado">
+          <label class="franja-dias"><span>Días después de hoy</span>
+            <select data-dias autocomplete="off"><option value="2" selected>2 días</option><option value="3">3 días</option><option value="4">4 días</option><option value="5">5 días</option><option value="6">6 días</option><option value="7">7 días</option></select>
+          </label>
+        </div>
         <canvas id="franja"></canvas>
       </div>
     </section>

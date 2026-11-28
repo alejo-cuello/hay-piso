@@ -28,6 +28,7 @@ mapa.lista.then(() => {
   mapa.camiones(control.estado, control.t);
 });
 const franja = new Franja($('#franja'), control);
+$('[data-dias]').addEventListener('change', (e) => franja.mostrar(Number(e.target.value)));
 const DIAS_CORTOS = ['jue 28', 'vie 29', 'sáb 30', 'dom 31', 'lun 1', 'mar 2', 'mié 3', 'jue 4'];
 const chats = new Chats(
   { camionero: $('[data-chat="camionero"]'), productor: $('[data-chat="productor"]') },
@@ -47,11 +48,15 @@ ui.panel = panel;
 const asistente = new Asistente(control, ui);
 // Every block except the map folds away; only the drawing changes.
 const desplegables = new Desplegables({ control, chats });
-// Folds saved by this viewer change the layout right after the map was created, and MapLibre skips its
+// On wide screens the open AI window floats over the map: the camera frames what stays visible.
+const anchaPantalla = window.matchMedia('(min-width: 1181px)');
+mapa.huecoDerecha = () => (anchaPantalla.matches && !desplegables.plegado('ia') ? $('[data-ia]').offsetWidth : 0);
+// Closed blocks change the layout right after the map was created, and MapLibre skips its
 // first size notice: tell it once and frame the zone again as it did at start.
 if (document.querySelector('[data-plegable].plegado')) {
   mapa.map.resize();
-  mapa.map.fitBounds(mapa.limites, { padding: 24, duration: 0 });
+  const padding = { top: 24, right: 24 + mapa.huecoDerecha(), bottom: 24, left: 24 };
+  mapa.map.fitBounds(mapa.limites, { padding, duration: 0 });
 }
 
 // ---- Top bar
@@ -76,10 +81,6 @@ function pintarHora(h) {
   $('[data-tiempo-sin]').textContent = control.planAprobado ? `sin plan: ${t(sin.aTiempo)}` : '';
   $('[data-despues]').textContent = h >= fin ? `ya retiradas: ${t(cont.despues)}` : cont.sin_salida ? `${cont.sin_salida} lotes sin salida` : '';
 
-  const r = mundo.resumenColores(h);
-  $('[data-pct-verde]').textContent = `${numero(r.verde)}%`;
-  $('[data-pct-amarillo]').textContent = `${numero(r.amarillo)}%`;
-  $('[data-pct-rojo]').textContent = `${numero(r.rojo)}%`;
 
   mapa.pintar(mundo.colores(mundo.real, h));
   mapa.lotes(control.estado, h);
@@ -230,9 +231,6 @@ async function irAHoy() {
   mapa.limpiarViajes();
   if (hoy.colores) {
     mapa.pintar(hoy.colores(hoy.ahora));
-    $('[data-pct-verde]').textContent = `${numero(hoy.resumen.verde)}%`;
-    $('[data-pct-amarillo]').textContent = `${numero(hoy.resumen.amarillo)}%`;
-    $('[data-pct-rojo]').textContent = `${numero(hoy.resumen.rojo)}%`;
   }
   franja.dibujar();
   pintarReloj();
@@ -314,7 +312,8 @@ $('[data-siguiente]').addEventListener('click', () => control.siguienteEvento())
 $('[data-reiniciar]').addEventListener('click', () => control.reiniciar());
 $('[data-hoy]').addEventListener('click', () => (control.hoy ? salirDeHoy() : irAHoy()));
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
+  // Typing or choosing in a list must not move the clock.
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   if (e.code === 'Space') {
     e.preventDefault();
     control.reproduciendo ? control.pausar() : control.reproducir();

@@ -331,7 +331,8 @@ export class Control {
       const total = km[0] + km[1] + km[2];
       // First forecast hour in which at least 5% of the earth kilometres are red.
       let primerCorte = null;
-      for (let h = i; h < datos.horas.length && primerCorte === null; h++) {
+      // Seven days counting today (the data carries one more, only for the week strip).
+      for (let h = i; h < Math.min(datos.horas.length, 14 * 24) && primerCorte === null; h++) {
         let rojo = 0;
         m.tramos.forEach((t, k) => esTierra(t.clase) && sims[k].color[h] === 2 && (rojo += t.km));
         if (rojo / total >= 0.05) primerCorte = datos.horas[h];

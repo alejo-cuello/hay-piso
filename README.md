@@ -37,10 +37,12 @@ docker run -p 8787:8787 -e GEMINI_API_KEY=tu_clave hay-piso
 ## Cómo se usa
 
 - **Siguiente evento** (o flecha derecha) salta al próximo momento de la semana. **Reproducir** (o barra espaciadora) avanza el reloj. Un clic en la franja de abajo salta a esa hora.
+- La franja de abajo muestra hoy y los 2 días siguientes; la lista "Días después de hoy" la amplía hasta 7. En la simulación, hoy es el día del reloj (la semana termina el jueves 4, así que al final se ven menos días). Con el botón **Hoy**, es la fecha real con el pronóstico en vivo.
 - Tocá cualquier camino del mapa para ver su ficha: cuánta agua retiene, sus umbrales, la curva de la semana y por qué está de ese color.
 - El panel de la derecha acepta preguntas, por ejemplo "¿Qué saco primero?" o "Mandá el camión 3 por otro lado".
 - **Hoy** muestra el mapa de la fecha actual con el pronóstico en vivo de Open-Meteo.
-- Todo menos el mapa se puede plegar con el botón de flecha de cada bloque. Las columnas laterales quedan como una tira angosta que cuenta los mensajes nuevos, y un bloque plegado se despliega solo cuando la IA espera una respuesta ahí. Cada navegador recuerda lo que se plegó.
+- La ventana de la IA arranca abierta. Se cierra con la cruz o con Escape y queda el botón flotante **IA del acopio**, que cuenta los mensajes sin leer.
+- El resto de los bloques, menos el mapa, arrancan cerrados y se abren con su botón de flecha. La columna de teléfonos queda como una tira angosta que cuenta los mensajes nuevos, y cada navegador recuerda lo que se abrió. La ventana de la IA y los bloques cerrados se abren solos cuando la IA espera una respuesta ahí.
 
 ## Pruebas
 

@@ -1,5 +1,5 @@
 // Live forecast for the "Hoy" closing: hourly rain and soil moisture for every weather cell
-// (7 days back, 7 ahead) and the 16-day daily forecast of the central cell.
+// (7 days back; today and the 7 following days) and the 16-day daily forecast of the central cell.
 // Cached in memory, with the last good answer and a saved snapshot as fallbacks.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -23,7 +23,7 @@ export async function pronosticoEnVivo(raiz) {
     const lon = celdas.map((c) => c.lon).join(',');
     // The forecast model has no 0-7 cm layer: the three layers down to 9 cm are averaged by thickness.
     const [horario, diario] = await Promise.all([
-      pedir(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation,soil_moisture_0_to_1cm,soil_moisture_1_to_3cm,soil_moisture_3_to_9cm&past_days=7&forecast_days=7&timezone=${TZ}`),
+      pedir(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation,soil_moisture_0_to_1cm,soil_moisture_1_to_3cm,soil_moisture_3_to_9cm&past_days=7&forecast_days=8&timezone=${TZ}`),
       pedir(`https://api.open-meteo.com/v1/forecast?latitude=${celdas[0].lat}&longitude=${celdas[0].lon}&daily=precipitation_sum,precipitation_probability_max&forecast_days=16&timezone=${TZ}`),
     ]);
     const lista = [horario].flat();

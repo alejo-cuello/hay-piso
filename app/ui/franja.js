@@ -1,23 +1,43 @@
-// Week strip: rain per hour, the traffic light of the whole zone per hour, the moments and the playhead.
+// Week strip: today and the following days (2 by default, up to 7). Rain per hour, the traffic light of
+// the whole zone per hour, the moments and the playhead. "Today" is the day of the simulated clock, or
+// the real date with the live forecast in "Hoy" mode.
 import { COLOR } from './mapa.js';
+import { esTierra } from '../motor/semaforo.js';
 
 const DIAS = ['Jue 28', 'Vie 29', 'Sáb 30', 'Dom 31', 'Lun 1', 'Mar 2', 'Mié 3', 'Jue 4'];
+export const SIGUIENTES = { porDefecto: 2, minimo: 2, maximo: 7 };
+
+const fechaCorta = (fecha) => {
+  const s = new Date(`${fecha}T12:00:00`).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric' }).replace(/[.,]/g, '');
+  return s[0].toUpperCase() + s.slice(1);
+};
+const mm = (v) => `${v.toLocaleString('es-AR', { maximumFractionDigits: 1 })} mm`;
 
 export class Franja {
   constructor(lienzo, control) {
     this.lienzo = lienzo;
     this.control = control;
     this.ctx = lienzo.getContext('2d');
+    this.siguientes = SIGUIENTES.porDefecto; // not saved: every page load starts with today + 2
+    this.ventana = null; // hours on screen: { desde, horas }
     const m = control.mundo;
     // Share of earth kilometres per colour, for every hour of the week.
     this.resumen = m.horas.map((_, h) => m.resumenColores(h));
     this.maxLluvia = Math.max(...m.celdas[0].lluvia, 10);
     lienzo.addEventListener('click', (e) => {
-      if (control.hoy) return;
+      if (control.hoy || !this.ventana) return;
       const r = lienzo.getBoundingClientRect();
-      control.irA(((e.clientX - r.left - this.margen) / (r.width - 2 * this.margen)) * (m.n - 1));
+      const { desde, horas } = this.ventana;
+      const f = Math.max(0, Math.min(1, (e.clientX - r.left - this.margen) / (r.width - 2 * this.margen)));
+      control.irA(desde + f * (horas - 1));
     });
     new ResizeObserver(() => this.dibujar()).observe(lienzo);
+  }
+
+  // How many days after today the strip shows.
+  mostrar(n) {
+    this.siguientes = Math.max(SIGUIENTES.minimo, Math.min(SIGUIENTES.maximo, Math.round(n) || SIGUIENTES.porDefecto));
+    this.dibujar();
   }
 
   // The colour band changes when a truck driver report changes a segment.
@@ -42,80 +62,150 @@ export class Franja {
     if (control.hoy) return this.#dibujarHoy(W, H);
 
     const m = control.mundo;
-    const n = m.n;
-    const x = (h) => this.margen + (h / (n - 1)) * (W - 2 * this.margen);
-    const ancho = (W - 2 * this.margen) / (n - 1);
-    const yBase = H - 26;
-    const alto = yBase - 22;
     const hAhora = control.h;
-    const real = m.celdas[0].lluvia;
+    const hoy = Math.floor(hAhora / 24);
+    // The simulated week ends on Thursday 4: close to the end there are fewer days to show.
+    const dias = Math.min(this.siguientes + 1, DIAS.length - hoy);
     const creida = m.creencia(hAhora).lluvia[0];
+    this.#dibujarHoras(W, H, {
+      desde: hoy * 24,
+      etiquetas: DIAS.slice(hoy, hoy + dias).map((texto) => ({ texto })),
+      lluvia: (h) => (h <= hAhora ? m.celdas[0].lluvia[h] : creida[h]),
+      resumen: (h) => this.resumen[h],
+      ahora: hAhora,
+      cabezal: control.t,
+      maxLluvia: this.maxLluvia,
+      momentos: control.momentos,
+    });
+  }
+
+  // One column per day, with hourly rain, the colour band and the playhead.
+  #dibujarHoras(W, H, v) {
+    const { ctx, control } = this;
+    const nh = v.etiquetas.length * 24;
+    const fin = v.desde + nh;
+    this.ventana = { desde: v.desde, horas: nh };
+    const paso = (W - 2 * this.margen) / nh;
+    const x = (h) => this.margen + (h - v.desde + 0.5) * paso;
+    const borde = (d) => this.margen + d * 24 * paso;
+    const yBase = H - 26;
+    const alto = yBase - 36;
 
     ctx.font = '11px system-ui, sans-serif';
     ctx.textBaseline = 'top';
-    for (let d = 0; d < 8; d++) {
+    v.etiquetas.forEach((e, d) => {
+      const x0 = borde(d);
+      const ancho = 24 * paso;
       ctx.fillStyle = d % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.055)';
-      ctx.fillRect(x(d * 24), 0, x(d * 24 + 24) - x(d * 24), H);
-      ctx.fillStyle = Math.floor(hAhora / 24) === d ? '#e8eef8' : '#8a97ab';
-      ctx.fillText(DIAS[d], x(d * 24) + 5, 4);
-    }
+      ctx.fillRect(x0, 0, ancho, H);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, 0, ancho - 2, H);
+      ctx.clip();
+      ctx.fillStyle = d === 0 ? '#e8eef8' : '#8a97ab';
+      const nombre = d === 0 && ancho >= 90 ? `Hoy · ${e.texto}` : e.texto;
+      ctx.fillText(e.detalle && ancho >= 100 ? `${nombre} · ${e.detalle}` : nombre, x0 + 5, 4);
+      ctx.restore();
+    });
 
-    // Rain: solid for what already fell, hollow for what the planner expects from now on.
-    for (let h = 0; h < n; h++) {
-      const pasado = h <= hAhora;
-      const v = pasado ? real[h] : creida[h];
-      if (!v) continue;
-      const a = Math.min(alto, (v / this.maxLluvia) * alto);
-      if (pasado) {
+    // Rain: solid for what already fell, hollow for what is expected from now on.
+    for (let h = v.desde; h < fin; h++) {
+      const valor = v.lluvia(h);
+      if (!valor) continue;
+      const a = Math.min(alto, (valor / v.maxLluvia) * alto);
+      const ancho = Math.max(1, paso - 0.6);
+      if (h <= v.ahora) {
         ctx.fillStyle = '#5fb2f0';
-        ctx.fillRect(x(h) - ancho / 2, yBase - a, Math.max(1, ancho - 0.6), a);
+        ctx.fillRect(x(h) - paso / 2, yBase - a, ancho, a);
       } else {
         ctx.strokeStyle = 'rgba(95,178,240,0.75)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(x(h) - ancho / 2 + 0.5, yBase - a + 0.5, Math.max(1, ancho - 1.2), a);
+        ctx.strokeRect(x(h) - paso / 2 + 0.5, yBase - a + 0.5, Math.max(1, paso - 1.2), a);
       }
     }
 
     // Traffic light of the zone, hour by hour (dim after the playhead).
-    for (let h = 0; h < n; h++) {
-      const r = this.resumen[h];
+    for (let h = v.desde; h < fin; h++) {
+      const r = v.resumen(h);
       let y = yBase + 4;
-      ctx.globalAlpha = h <= hAhora ? 1 : 0.22;
+      ctx.globalAlpha = h <= v.ahora ? 1 : 0.22;
       for (const [pct, color] of [[r.rojo, COLOR.rojo], [r.amarillo, COLOR.amarillo], [r.verde, COLOR.verde]]) {
         const a = (pct / 100) * 14;
         ctx.fillStyle = color;
-        ctx.fillRect(x(h) - ancho / 2, y, ancho + 0.4, a);
+        ctx.fillRect(x(h) - paso / 2, y, paso + 0.4, a);
         y += a;
       }
     }
     ctx.globalAlpha = 1;
 
     // Moments.
-    for (const mo of control.momentos) {
-      if (mo.h === null) continue;
-      const hecho = control.disparados.has(mo.id);
-      ctx.fillStyle = hecho ? '#e8eef8' : 'rgba(232,238,248,0.45)';
+    for (const mo of v.momentos) {
+      if (mo.h === null || mo.h < v.desde || mo.h >= fin) continue;
+      ctx.fillStyle = control.disparados.has(mo.id) ? '#e8eef8' : 'rgba(232,238,248,0.45)';
       ctx.beginPath();
-      if (mo.pausa) ctx.arc(x(mo.h), 22, 4.5, 0, Math.PI * 2);
-      else ctx.arc(x(mo.h), 22, 2.5, 0, Math.PI * 2);
+      ctx.arc(x(mo.h), 24, mo.pausa ? 4.5 : 2.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Playhead.
-    const px = x(control.t);
+    const px = x(v.cabezal);
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(px, 16);
+    ctx.moveTo(px, 18);
     ctx.lineTo(px, H - 2);
     ctx.stroke();
   }
 
+  // Colour share of every forecast hour, computed once per live query.
+  #resumenHoy(hoy) {
+    if (!hoy.resumenHoras) {
+      const { tramos } = this.control.mundo;
+      const tierra = tramos.map((t, k) => k).filter((k) => esTierra(tramos[k].clase));
+      const total = tierra.reduce((s, k) => s + tramos[k].km, 0);
+      hoy.resumenHoras = hoy.datos.horas.map((_, h) => {
+        const km = [0, 0, 0];
+        for (const k of tierra) km[hoy.sims[k].color[h]] += tramos[k].km;
+        return { verde: (km[0] / total) * 100, amarillo: (km[1] / total) * 100, rojo: (km[2] / total) * 100 };
+      });
+    }
+    return hoy.resumenHoras;
+  }
+
   #dibujarHoy(W, H) {
+    const hoy = this.control.hoy;
+    if (!hoy.colores) return this.#dibujarHoyDiario(W, H);
+
+    const { horas, celdas } = hoy.datos;
+    const fecha = horas[hoy.ahora].slice(0, 10);
+    const desde = horas.indexOf(`${fecha}T00:00`);
+    const dias = Math.min(this.siguientes + 1, Math.floor((horas.length - desde) / 24));
+    const lluvia = celdas[0].lluvia;
+    const resumen = this.#resumenHoy(hoy);
+    this.#dibujarHoras(W, H, {
+      desde,
+      etiquetas: Array.from({ length: dias }, (_, d) => {
+        const h0 = desde + d * 24;
+        return { texto: fechaCorta(horas[h0].slice(0, 10)), detalle: mm(lluvia.slice(h0, h0 + 24).reduce((s, x) => s + x, 0)) };
+      }),
+      lluvia: (h) => lluvia[h],
+      resumen: (h) => resumen[h],
+      ahora: hoy.ahora,
+      cabezal: hoy.ahora,
+      // Same scale for any number of days, so the bars do not change size when the range does.
+      maxLluvia: Math.max(5, ...lluvia.slice(desde, desde + (SIGUIENTES.maximo + 1) * 24)),
+      momentos: [],
+    });
+  }
+
+  // Without the hourly forecast (saved copy) there are only daily millimetres: no colour band.
+  #dibujarHoyDiario(W, H) {
     const { ctx, control } = this;
-    const dias = control.hoy.lluvia.dias;
+    this.ventana = null;
+    const ahora = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'short' }).format(new Date());
+    const dias = control.hoy.lluvia.dias.filter((d) => d.fecha >= ahora).slice(0, this.siguientes + 1);
     const max = Math.max(10, ...dias.map((d) => d.mm));
-    const paso = (W - 2 * this.margen) / dias.length;
+    const paso = (W - 2 * this.margen) / Math.max(1, dias.length);
     ctx.font = '11px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -127,9 +217,9 @@ export class Franja {
       ctx.fillStyle = '#5fb2f0';
       ctx.fillRect(cx - paso * 0.28, H - 22 - a, paso * 0.56, Math.max(d.mm > 0 ? 2 : 0, a));
       ctx.fillStyle = '#8a97ab';
-      ctx.fillText(new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric' }), cx, H - 18);
+      ctx.fillText(fechaCorta(d.fecha), cx, H - 18);
       ctx.fillStyle = '#e8eef8';
-      ctx.fillText(`${d.mm.toLocaleString('es-AR')} mm`, cx, Math.max(2, H - 38 - a));
+      ctx.fillText(mm(d.mm), cx, Math.max(2, H - 38 - a));
     });
     ctx.textAlign = 'left';
   }
