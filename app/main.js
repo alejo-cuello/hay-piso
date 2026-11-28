@@ -1,10 +1,12 @@
 // Entry point: loads the data, builds the engine and wires the interface.
 import { Control } from './control.js';
-import { Mapa, COLOR } from './ui/mapa.js';
+import { Mapa, COLOR, TIERRA } from './ui/mapa.js';
 import { Franja } from './ui/franja.js';
 import { Panel } from './ui/panel.js';
 import { Chats } from './ui/chats.js';
 import { Desplegables } from './ui/desplegables.js';
+import { crearBalance } from './ui/balance.js';
+import { selectorFondo } from './ui/satelite.js';
 import { Asistente } from './ia/asistente.js';
 import { SUGERIDAS } from './ia/respaldo.js';
 import { nombreTramo } from './ia/acciones.js';
@@ -14,6 +16,8 @@ import { etiquetaRuta } from './ui/mapa.js';
 
 const $ = (s, raiz = document) => raiz.querySelector(s);
 const DIAS_LARGOS = ['Jueves 28 de agosto', 'Viernes 29 de agosto', 'Sábado 30 de agosto', 'Domingo 31 de agosto', 'Lunes 1 de septiembre', 'Martes 2 de septiembre', 'Miércoles 3 de septiembre', 'Jueves 4 de septiembre'];
+// The demo box writes the day as dd/mm.
+const DIAS_DDMM = ['28/08', '29/08', '30/08', '31/08', '01/09', '02/09', '03/09', '04/09'];
 const t = (n) => `${numero(n)} t`;
 const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -27,6 +31,7 @@ mapa.lista.then(() => {
   mapa.lotes(control.estado, control.h);
   mapa.camiones(control.estado, control.t);
 });
+selectorFondo($('[data-selector-fondo]'), mapa, TIERRA);
 const franja = new Franja($('#franja'), control);
 $('[data-dias]').addEventListener('change', (e) => franja.mostrar(Number(e.target.value)));
 const DIAS_CORTOS = ['jue 28', 'vie 29', 'sáb 30', 'dom 31', 'lun 1', 'mar 2', 'mié 3', 'jue 4'];
@@ -52,12 +57,27 @@ const desplegables = new Desplegables({ control, chats });
 const anchaPantalla = window.matchMedia('(min-width: 1181px)');
 mapa.huecoDerecha = () => (anchaPantalla.matches && !desplegables.plegado('ia') ? $('[data-ia]').offsetWidth : 0);
 // Closed blocks change the layout right after the map was created, and MapLibre skips its
-// first size notice: tell it once and frame the zone again as it did at start.
-if (document.querySelector('[data-plegable].plegado')) {
-  mapa.map.resize();
-  const padding = { top: 24, right: 24 + mapa.huecoDerecha(), bottom: 24, left: 24 };
-  mapa.map.fitBounds(mapa.limites, { padding, duration: 0 });
+// first size notice: tell it once, then set the opening view (5 km around Arteaga).
+mapa.map.resize();
+mapa.encuadrarInicio();
+
+// ---- Demo controls: clock and demo buttons, behind the "Demo" floating button. Closed on every load;
+// the keyboard shortcuts work either way.
+const demoCaja = $('[data-demo]');
+const demoBoton = $('[data-demo-boton]');
+function mostrarDemo(si) {
+  demoCaja.hidden = !si;
+  demoBoton.setAttribute('aria-expanded', String(si));
+  document.body.classList.toggle('demo-abierta', si);
 }
+demoBoton.addEventListener('click', () => mostrarDemo(demoCaja.hidden));
+$('[data-demo-cerrar]').addEventListener('click', () => {
+  mostrarDemo(false);
+  demoBoton.focus();
+});
+
+// ---- The tonne counters live in the "Balance" window
+const balance = crearBalance({ control, boton: $('[data-balance-boton]'), dialogo: $('[data-balance]') });
 
 // ---- Top bar
 const reloj = $('.reloj');
@@ -66,7 +86,7 @@ function pintarHora(h) {
   const cont = control.contadores;
   const sin = control.contadoresSinPlan;
   const fin = mundo.finLluvia;
-  $('[data-dia]').textContent = DIAS_LARGOS[Math.floor(h / 24)];
+  $('[data-dia]').textContent = DIAS_DDMM[Math.floor(h / 24)];
   $('[data-hora]').textContent = `${String(h % 24).padStart(2, '0')}:00`;
   const lluvia = mundo.celdas[0].lluvia[h];
   const acum = mundo.celdas[0].lluvia.slice(Math.max(0, h - 23), h + 1).reduce((s, v) => s + v, 0);
@@ -82,6 +102,8 @@ function pintarHora(h) {
   $('[data-despues]').textContent = h >= fin ? `ya retiradas: ${t(cont.despues)}` : cont.sin_salida ? `${cont.sin_salida} lotes sin salida` : '';
 
 
+  balance.actualizar(h, DIAS_LARGOS[Math.floor(h / 24)]);
+
   mapa.pintar(mundo.colores(mundo.real, h));
   mapa.lotes(control.estado, h);
   mapa.camiones(control.estado, control.t);
@@ -90,9 +112,13 @@ function pintarHora(h) {
 
 function pintarReloj() {
   const b = $('[data-play]');
-  b.textContent = control.reproduciendo ? '⏸ Pausar' : '▶ Reproducir';
+  // There is no play button on screen: this one only shows up, as "Pausar", while the clock is running.
+  b.hidden = !control.reproduciendo;
   b.classList.toggle('activo', control.reproduciendo);
-  $('[data-ritmo]').textContent = `Velocidad ${control.ritmo}×`;
+  // The speed button shows an icon and the chosen speed; its name says what the number is.
+  $('[data-ritmo-valor]').textContent = `${control.ritmo}×`;
+  $('[data-ritmo]').title = `Velocidad del reloj: ${control.ritmo}× (normal, doble o cuádruple)`;
+  $('[data-ritmo]').setAttribute('aria-label', `Velocidad del reloj: ${control.ritmo}×`);
   const m = control.proximaParada();
   // While the AI waits, the button says which answer it will take.
   const porDefecto = { aprobar_plan: 'Aprobar y seguir →', respuesta_camionero: 'Responder y seguir →' }[control.pendiente?.tipo];
@@ -218,11 +244,11 @@ async function irAHoy() {
     return;
   }
   document.body.classList.add('modo-hoy');
+  balance.cerrar(); // the week's tonnes do not apply to today
   $('[data-hoy]').textContent = 'Volver a la semana';
   const ahora = new Date();
-  const fecha = ahora.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' });
-  $('[data-dia]').textContent = fecha[0].toUpperCase() + fecha.slice(1);
-  $('[data-hora]').textContent = ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
+  $('[data-dia]').textContent = ahora.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
+  $('[data-hora]').textContent = ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' });
   $('[data-clima]').textContent = hoy.datos.en_vivo ? 'Pronóstico en vivo de Open-Meteo' : 'Pronóstico guardado';
   // Today is another map: nothing selected, no route, the whole zone.
   control.seleccionar(null);
@@ -312,6 +338,8 @@ $('[data-siguiente]').addEventListener('click', () => control.siguienteEvento())
 $('[data-reiniciar]').addEventListener('click', () => control.reiniciar());
 $('[data-hoy]').addEventListener('click', () => (control.hoy ? salirDeHoy() : irAHoy()));
 document.addEventListener('keydown', (e) => {
+  // Keys used inside the Balance window belong to it.
+  if (e.target.closest?.('dialog')) return;
   // Typing or choosing in a list must not move the clock.
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   if (e.code === 'Space') {

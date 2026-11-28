@@ -12,33 +12,64 @@
 <body>
   <div id="carga"><div><b>¿Hay piso?</b><span>Cargando caminos, lluvia y lotes…</span></div></div>
 
-  <header class="barra" data-plegable="barra">
+  <header class="barra">
     <div class="marca">
       <span class="luces"><i></i><i></i><i></i></span>
       <div><b>¿Hay piso?</b><small>Arteaga · datos reales</small></div>
     </div>
 
+    <section class="demo-caja" id="demo-caja" data-demo aria-label="Controles de la demo" hidden>
     <div class="reloj">
-      <b data-dia>Jueves 28 de agosto</b>
-      <span data-hora>00:00</span>
+      <div class="fecha-hora">
+        <b data-dia>28/08</b>
+        <span data-hora>00:00</span>
+      </div>
       <small data-clima>Sin lluvia</small>
     </div>
 
     <div class="controles">
-      <button type="button" data-play title="Reproducir o pausar (barra espaciadora)">▶ Reproducir</button>
       <button type="button" data-siguiente class="principal" title="Ir al próximo momento (flecha derecha)">Siguiente evento →</button>
-      <button type="button" data-hoy title="Saltar a la fecha actual con el pronóstico en vivo">Hoy</button>
+      <button type="button" data-play title="Pausar (barra espaciadora)" hidden>⏸ Pausar</button>
       <button type="button" data-reiniciar title="Volver al jueves 28">Reiniciar</button>
-      <button type="button" data-ritmo title="Velocidad del reloj: normal, doble o cuádruple">Velocidad 1×</button>
+      <button type="button" data-ritmo class="boton-ritmo" title="Velocidad del reloj: 1× (normal, doble o cuádruple)" aria-label="Velocidad del reloj: 1×"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.4 11H4.6A8 8 0 0 1 12 6zm4.6 3.4-5.7 3.4a1.8 1.8 0 1 0 2.4 2.4z"/></svg><span data-ritmo-valor>1×</span></button>
+      <button type="button" data-hoy title="Saltar a la fecha actual con el pronóstico en vivo">Hoy</button>
       <small data-proximo></small>
     </div>
+    <button type="button" class="demo-cerrar" data-demo-cerrar aria-label="Cerrar los controles de la demo" title="Cerrar los controles de la demo">×</button>
+    </section>
 
-    <div class="contadores">
-      <div class="contador riesgo"><small data-rot-riesgo>En riesgo</small><b data-riesgo>0 t</b><i data-riesgo-sin></i></div>
-      <div class="contador tiempo"><small>Salieron a tiempo</small><b data-tiempo>0 t</b><i data-tiempo-sin></i></div>
-      <div class="contador bolsa"><small>Embolsadas</small><b data-bolsa>0 t</b><i data-despues></i></div>
-    </div>
+    <button type="button" class="boton-balance" data-balance-boton aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16v2H2V3h2zm2-2V11h3v7zm5 0V6h3v12zm5 0V9h3v9z"/></svg>
+      Balance
+    </button>
   </header>
+
+  <dialog class="balance" data-balance aria-labelledby="balance-titulo">
+    <div class="balance-caja">
+      <header>
+        <div><h2 id="balance-titulo">Balance</h2><small data-balance-momento></small></div>
+        <button type="button" data-balance-cerrar aria-label="Cerrar el balance" title="Cerrar">×</button>
+      </header>
+      <div class="contadores">
+        <div class="contador riesgo"><small data-rot-riesgo>En riesgo</small><b data-riesgo>0 t</b><i data-riesgo-sin></i><p>Grano que sigue en el campo sin protección. Al terminar el temporal, el número queda fijo.</p></div>
+        <div class="contador tiempo"><small>Salieron a tiempo</small><b data-tiempo>0 t</b><i data-tiempo-sin></i><p>Grano entregado en el acopio o ya cargado en un camión antes de que termine el temporal.</p></div>
+        <div class="contador bolsa"><small>Embolsadas</small><b data-bolsa>0 t</b><i data-despues></i><p>Grano protegido en silobolsa dentro del campo. Al terminar el temporal, el número queda fijo.</p></div>
+      </div>
+      <p class="balance-total" data-balance-total></p>
+      <details>
+        <summary>Detalle por lote</summary>
+        <div class="balance-tabla">
+          <table>
+            <thead><tr><th scope="col">Lote</th><th scope="col">Total</th><th scope="col">En riesgo</th><th scope="col">A tiempo</th><th scope="col">Embolsadas</th></tr></thead>
+            <tbody data-detalle></tbody>
+            <tfoot data-detalle-total></tfoot>
+          </table>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <button type="button" class="flotante-demo" data-demo-boton aria-expanded="false" aria-controls="demo-caja">Demo</button>
 
   <main>
     <aside class="chats" data-plegable="chats">
@@ -50,6 +81,14 @@
     <section class="centro">
       <div class="mapa-caja">
         <div id="mapa"></div>
+        <div class="fondo-mapa" data-selector-fondo>
+          <div class="fondo-botones" role="group" aria-label="Fondo del mapa">
+            <button type="button" data-fondo="mapa" aria-pressed="false">Mapa</button>
+            <button type="button" data-fondo="satelite" aria-pressed="true">Satélite</button>
+          </div>
+          <p class="fondo-nota" data-credito-satelite hidden>Imagen de 2016, no muestra el estado actual · <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> de EOX (contiene datos Copernicus Sentinel 2016 modificados) · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a></p>
+          <p class="fondo-nota error" data-aviso-satelite role="status" hidden>No se pudo cargar la imagen satelital. Probá de nuevo.</p>
+        </div>
         <div class="momento" data-momento data-plegable="momento" hidden></div>
         <div class="rutas-clave" data-rutas-clave data-plegable="rutas" hidden><span><i class="vieja"></i>Ruta habitual, cortada</span><span><i class="nueva"></i>Ruta alternativa</span></div>
         <div class="ficha" data-ficha data-plegable="ficha" hidden></div>

@@ -50,10 +50,12 @@ p:last-child { margin-bottom: 0; }
 .luces i:nth-child(2) { background: var(--amarillo); }
 .luces i:nth-child(3) { background: var(--verde); }
 
-.reloj { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline; min-width: 232px; }
-.reloj b { font-size: 16px; }
+.reloj { display: grid; justify-items: start; gap: 3px; }
+/* Day and time share their own box inside the demo container. */
+.fecha-hora { display: flex; align-items: baseline; gap: 10px; padding: 2px 12px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 9px; }
+.reloj b { font-size: 16px; font-variant-numeric: tabular-nums; }
 .reloj span { font-size: 22px; font-variant-numeric: tabular-nums; font-weight: 650; }
-.reloj small { grid-column: 1 / -1; color: var(--tenue); font-size: 12px; }
+.reloj small { color: var(--tenue); font-size: 12px; }
 .reloj.llueve small { color: var(--azul); }
 
 .controles { display: grid; grid-template-columns: repeat(5, auto); gap: 3px 6px; }
@@ -65,14 +67,15 @@ p:last-child { margin-bottom: 0; }
 .controles button.principal { background: var(--acento); border-color: var(--acento); color: #04150d; font-weight: 650; }
 .controles button.activo { border-color: var(--azul); color: var(--azul); }
 
-.contadores { display: flex; gap: 8px; margin-left: auto; }
+.contadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .contador {
   background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; padding: 5px 12px 6px;
-  min-width: 132px; display: grid; line-height: 1.2;
+  min-width: 0; display: grid; align-content: start; line-height: 1.2;
 }
 .contador small { color: var(--tenue); font-size: 11.5px; }
 .contador b { font-size: 21px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.contador i { font-style: normal; font-size: 11.5px; color: var(--tenue); min-height: 14px; white-space: nowrap; }
+.contador i { font-style: normal; font-size: 11.5px; color: var(--tenue); min-height: 14px; }
+.contador p { margin: 6px 0 2px; padding-top: 6px; border-top: 1px solid var(--borde); font-size: 12px; line-height: 1.4; color: #b9c6d8; }
 .contador.riesgo b { color: var(--rojo); }
 .contador.tiempo b { color: var(--verde); }
 .contador.bolsa b { color: var(--azul); }
@@ -209,7 +212,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--col-c
 
 /* ---- AI panel */
 .ia {
-  position: fixed; right: 16px; bottom: 16px; z-index: 21; width: 372px; height: min(680px, calc(100% - 110px));
+  position: fixed; right: 16px; bottom: 16px; z-index: 21; width: 372px; height: min(680px, calc(100% - 170px));
   display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--panel);
   border: 1px solid var(--verde); border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
   animation: abrir-ia 0.25s ease-out;
@@ -246,7 +249,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--col-c
 .ia form button { background: var(--acento); border: 0; border-radius: 10px; width: 40px; color: #04150d; font-size: 15px; }
 
 /* Live mode: the week's counters and lot tonnes do not apply to today. */
-body.modo-hoy .contadores { display: none; }
+body.modo-hoy .boton-balance { display: none; }
 body.modo-hoy .controles [data-play], body.modo-hoy .controles [data-siguiente] { opacity: 0.35; pointer-events: none; }
 body.modo-hoy .lote i, body.modo-hoy .lote small { display: none; }
 body.modo-hoy .reloj { min-width: 0; }
@@ -375,8 +378,6 @@ body.modo-hoy .invitacion-caja, .ficha:not([hidden]) + .invitacion-caja, .invita
 @media (max-width: 1180px) {
   body { overflow: auto; }
   .barra { flex-wrap: wrap; gap: 10px; }
-  .contadores { margin-left: 0; width: 100%; }
-  .contador { flex: 1; min-width: 0; }
   main { display: flex; flex-direction: column; flex: none; }
   .centro { grid-template-rows: 62vh var(--fila-franja, 96px); order: 1; }
   .ia { left: 8px; right: 8px; bottom: 8px; width: auto; height: 75vh; height: 75svh; }
@@ -437,15 +438,11 @@ body.plegado-productores { --fila-productores: auto; }
 .telefono .wa-barra { padding-right: 44px; }
 .telefono.plegado .wa > :not(.wa-barra):not(.wa-actividad) { display: none; }
 
-/* Top bar: folded, it keeps the name and the simulated clock on one line. */
-.barra.plegado { padding-top: 4px; padding-bottom: 4px; gap: 14px; }
-.barra.plegado .controles, .barra.plegado .contadores, .barra.plegado .marca small, .barra.plegado .reloj small { display: none; }
-.barra.plegado .luces { grid-auto-flow: column; }
-.barra.plegado .marca b { font-size: 15px; }
-.barra.plegado .reloj { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.barra.plegado .reloj b { font-size: 13.5px; }
-.barra.plegado .reloj span { font-size: 15px; }
-.barra.plegado > .plegar, body.modo-hoy .barra > .plegar { margin-left: auto; }
+/* Top bar: one thin line with the name, the demo box when asked for and the Balance button. */
+.barra { padding-top: 4px; padding-bottom: 4px; gap: 14px; }
+.barra .marca small { display: none; }
+.barra .luces { grid-auto-flow: column; }
+.barra .marca b { font-size: 15px; }
 
 /* Week strip. */
 body.plegado-franja { --fila-franja: 36px; }
@@ -485,8 +482,6 @@ body.plegado-franja { --fila-franja: 36px; }
 
 /* Narrow screens: the columns are stacked, so they fold up to a header instead of a side strip. */
 @media (max-width: 1180px) {
-  .barra > .plegar { order: 1; margin-left: auto; }
-  .contadores { order: 2; }
   .chats.plegado { height: auto; }
   [data-plegable].plegado > .riel { flex-direction: row; padding: 10px 14px; }
   .riel-titulo { writing-mode: horizontal-tb; }
@@ -498,6 +493,23 @@ body.plegado-franja { --fila-franja: 36px; }
 @media (max-width: 640px) {
   .telefono.plegado .wa { height: auto; }
 }
+
+/* ---- Map background switch: dark map (default) or satellite picture */
+.fondo-mapa { position: absolute; left: 12px; top: 12px; display: grid; justify-items: start; gap: 6px; max-width: min(380px, calc(100% - 24px)); pointer-events: none; }
+.fondo-botones { display: flex; gap: 3px; padding: 3px; background: rgba(16, 26, 43, 0.94); border: 1px solid var(--borde); border-radius: 10px; pointer-events: auto; }
+.fondo-botones button { background: none; border: 0; border-radius: 7px; padding: 5px 14px; font-size: 13px; color: var(--tenue); }
+.fondo-botones button:hover { color: var(--texto); }
+.fondo-botones button[aria-pressed="true"] { background: var(--texto); color: #0b1220; font-weight: 650; }
+.fondo-botones button:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+.fondo-mapa[aria-busy="true"] { cursor: progress; }
+.fondo-mapa[aria-busy="true"] .fondo-botones { opacity: 0.7; }
+.fondo-nota { margin: 0; padding: 4px 9px; border-radius: 8px; background: rgba(8, 14, 25, 0.88); font-size: 10.5px; line-height: 1.35; color: #c3d0e2; pointer-events: auto; }
+.fondo-nota[hidden] { display: none; }
+.fondo-nota a { color: var(--azul); }
+.fondo-nota.error { color: #ffd5dc; border: 1px solid var(--rojo); }
+/* Over the picture, the small texts on the map need a stronger halo. */
+body.con-satelite .pueblo { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000; }
+body.con-satelite .creditos { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 
 /* ---- Floating button of the AI */
 .flotante-ia {
@@ -515,11 +527,9 @@ body.plegado-franja { --fila-franja: 36px; }
 .flotante-ia::after { animation-delay: 1.1s; }
 .flotante-ia:hover { filter: brightness(1.1); }
 .flotante-ia:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.flotante-icono { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #04150d; color: #5df0b4; flex: none; }
-.flotante-icono svg { width: 26px; height: 26px; fill: currentColor; animation: destello-ia 3s ease-in-out infinite; }
-.flotante-texto { display: grid; gap: 2px; line-height: 1.2; text-wrap: balance; }
-.flotante-texto b { font-size: 16px; }
-.flotante-texto small { font-size: 11.5px; font-weight: 600; opacity: 0.8; }
+.flotante-icono { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: #04150d; color: #5df0b4; flex: none; }
+.flotante-icono svg { width: 13px; height: 13px; fill: currentColor; animation: destello-ia 3s ease-in-out infinite; }
+.flotante-texto { font-size: 16px; line-height: 1.2; }
 .flotante-ia .riel-aviso {
   position: absolute; top: -9px; right: -5px; min-width: 25px; height: 25px; font-size: 13px;
   background: var(--rojo); color: #fff; border: 2px solid #fff;
@@ -532,6 +542,68 @@ body:not(.plegado-ia) .flotante-ia { display: none; }
 @keyframes destello-ia { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.15) rotate(18deg); } }
 @keyframes sacudir-ia { 0%, 70%, 100% { transform: rotate(0deg); } 74%, 82%, 90% { transform: rotate(-16deg); } 78%, 86% { transform: rotate(16deg); } }
 
+/* ---- Demo: red floating button above "Gestión" (or above the AI window) and the box it opens in the header */
+.flotante-demo {
+  position: fixed; right: 16px; bottom: calc(var(--fila-franja, 104px) + 178px); z-index: 22;
+  width: 117px; padding: 10px 0; border-radius: 999px; font-weight: 700; font-size: 15px;
+  background: #cc1f3d; color: #fff; border: 2px solid #ffb3c0; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+.flotante-demo:hover { background: #e02a4a; }
+.flotante-demo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.flotante-demo[aria-expanded="true"] { background: #9f142d; border-color: #fff; }
+body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170px) + 10px); }
+
+.demo-caja {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-width: 0;
+  padding: 6px 10px 6px 14px; background: var(--fondo); border: 1px solid #cc1f3d; border-radius: 12px;
+  animation: aparecer 0.25s ease-out;
+}
+.demo-caja[hidden] { display: none; }
+.demo-caja .controles { grid-template-columns: repeat(5, auto); }
+.demo-caja .boton-ritmo { display: flex; align-items: center; justify-content: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.boton-ritmo svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.demo-cerrar { align-self: flex-start; background: none; border: 0; color: var(--tenue); font-size: 20px; line-height: 1; padding: 2px 4px; }
+.demo-cerrar:hover { color: var(--texto); }
+.barra { flex-wrap: wrap; }
+
+/* ---- Balance: the button in the bar and its modal window */
+.boton-balance {
+  display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none;
+  background: var(--panel-2); border: 1px solid var(--borde); border-radius: 9px; padding: 6px 14px; font-weight: 650;
+}
+.boton-balance:hover { border-color: var(--azul); }
+.boton-balance:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.boton-balance svg { width: 17px; height: 17px; fill: var(--verde); }
+
+.balance {
+  width: min(720px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; overflow-y: auto;
+  background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+}
+.balance::backdrop { background: rgba(4, 8, 15, 0.68); }
+.balance[open] { animation: aparecer 0.2s ease-out; }
+.balance-caja { padding: 14px 18px 18px; }
+.balance-caja > header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.balance-caja h2 { margin: 0; font-size: 19px; }
+.balance-caja > header small { color: var(--tenue); font-size: 12.5px; }
+.balance-caja > header button { margin-left: auto; background: none; border: 0; color: var(--tenue); font-size: 26px; line-height: 1; padding: 0 4px; }
+.balance-caja > header button:hover { color: var(--texto); }
+.balance-total { margin: 12px 0; font-weight: 650; }
+.balance details { border-top: 1px solid var(--borde); padding-top: 10px; }
+.balance summary { cursor: pointer; color: var(--azul); font-weight: 600; }
+.balance-tabla { overflow-x: auto; margin-top: 8px; }
+.balance table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.balance th, .balance td { padding: 5px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--borde); }
+.balance tr > :first-child { text-align: left; }
+.balance thead th { color: var(--tenue); font-size: 11.5px; font-weight: 600; }
+.balance tbody th { font-weight: 500; }
+.balance tfoot th, .balance tfoot td { font-weight: 700; border-bottom: 0; }
+@media (max-width: 640px) {
+  .balance .contadores { grid-template-columns: minmax(0, 1fr); }
+  .balance-caja { padding: 12px 12px 14px; }
+  .balance table { font-size: 12px; }
+  .balance th, .balance td { padding: 5px 4px; }
+}
+
 /* Wide screens: what sits on the right side of the map moves aside while the AI window is open. */
 @media (min-width: 1181px) {
   body:not(.plegado-ia) .momento, body:not(.plegado-ia) .rutas-clave { right: 400px; }
@@ -542,6 +614,27 @@ body:not(.plegado-ia) .flotante-ia { display: none; }
 }
 @media (max-width: 1180px) {
   .flotante-ia { bottom: 16px; }
+  .flotante-demo { bottom: 102px; }
+  body:not(.plegado-ia) .flotante-demo { bottom: calc(8px + 75vh + 10px); bottom: calc(8px + 75svh + 10px); }
+  .demo-caja { order: 3; width: 100%; }
+  .demo-cerrar { margin-left: auto; }
+  /* With the demo box open the header is taller: the AI sheet gives it room. */
+  body.demo-abierta .ia { height: 55vh; height: 55svh; }
+  body.demo-abierta:not(.plegado-ia) .flotante-demo { bottom: calc(8px + 55vh + 10px); bottom: calc(8px + 55svh + 10px); }
+}
+@media (max-width: 640px) {
+  /* Compact box: the next event in the first row, three buttons in the second, the cross in the corner. */
+  .demo-caja { position: relative; gap: 6px; padding: 7px 10px; }
+  .demo-caja .reloj { padding-right: 26px; }
+  .demo-caja .controles { width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .demo-caja .controles button { grid-column: span 2; padding: 6px 4px; font-size: 13px; }
+  .demo-caja .controles [data-siguiente] { grid-column: span 6; }
+  /* While the clock runs, "Pausar" shares the first row. */
+  .demo-caja .controles [data-play], .demo-caja .controles [data-siguiente]:has(+ [data-play]:not([hidden])) { grid-column: span 3; }
+  .demo-cerrar { position: absolute; top: 6px; right: 8px; }
+  /* The floating buttons take the right edge: the zoom moves to the left. */
+  .maplibregl-ctrl-bottom-right { right: auto; left: 0; bottom: 20px; }
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl { float: left; margin-left: 10px; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flotante-ia, .flotante-ia::before, .flotante-ia::after, .flotante-ia .flotante-icono, .flotante-ia svg, .flotante-ia .riel-aviso { animation: none; }

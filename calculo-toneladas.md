@@ -1,6 +1,6 @@
 # Cómo se calculan las toneladas de los contadores
 
-La barra de arriba muestra tres contadores: **En riesgo**, **Salieron a tiempo** y **Embolsadas**. Los calcula el motor del plan de despacho (`app/motor/plan.js`) y los muestra `pintarHora()` en `app/main.js`. El modelo de lenguaje no calcula ninguno: los textos de la IA leen los mismos números, del mismo estado y la misma hora.
+La ventana **Balance** (se abre con el botón de arriba a la derecha) muestra tres contadores: **En riesgo**, **Salieron a tiempo** y **Embolsadas**, con el detalle por lote. Los calcula el motor del plan de despacho (`app/motor/plan.js`) y los muestra `pintarHora()` en `app/main.js`. El modelo de lenguaje no calcula ninguno: los textos de la IA leen los mismos números, del mismo estado y la misma hora.
 
 ## Dónde está cada tonelada
 

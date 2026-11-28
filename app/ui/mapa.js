@@ -6,10 +6,14 @@ import { esTierra } from '../motor/semaforo.js';
 /* global maplibregl */
 
 export const COLOR = { verde: '#35c98b', amarillo: '#f6c443', rojo: '#f0506e', agua: '#2c6f9f', fondo: '#0c1422', asfalto: '#dfe6f1', calle: '#55637d' };
+// The app opens on this: the depot's town and what is within this many kilometres.
+const RADIO_INICIAL_KM = 5;
+const ARTEAGA = { lon: -61.7922, lat: -33.08992 }; // town centre, as in data/localidades.json
+const KM_POR_GRADO = 111.32;
 const vacio = () => ({ type: 'FeatureCollection', features: [] });
 const linea = (coords, props = {}) => ({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: coords } });
 const ASFALTO = ['in', ['get', 'clase'], ['literal', ['asfalto', 'asfalto_inferido']]];
-const TIERRA = ['in', ['get', 'clase'], ['literal', ['tierra', 'tierra_inferida', 'ripio']]];
+export const TIERRA = ['in', ['get', 'clase'], ['literal', ['tierra', 'tierra_inferida', 'ripio']]];
 const CAMION_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v9H2zM14 9h4l3 3.2V15h-7zM6 19a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z"/></svg>';
 
 // Ear of grain: marks the lots (the producers' fields) on the map.
@@ -28,10 +32,13 @@ export class Mapa {
     this.geoViajes = new Map();
     const a = this.mundo.acopio;
     this.limites = [[a.lon - 0.36, a.lat - 0.29], [a.lon + 0.36, a.lat + 0.29]];
+    const dLat = RADIO_INICIAL_KM / KM_POR_GRADO;
+    const dLon = dLat / Math.cos((ARTEAGA.lat * Math.PI) / 180);
+    this.inicio = [[ARTEAGA.lon - dLon, ARTEAGA.lat - dLat], [ARTEAGA.lon + dLon, ARTEAGA.lat + dLat]];
     this.map = new maplibregl.Map({
       container: contenedor,
       style: { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': COLOR.fondo } }] },
-      bounds: this.limites,
+      bounds: this.inicio,
       fitBoundsOptions: { padding: 24 },
       attributionControl: false,
       dragRotate: false,
@@ -283,6 +290,12 @@ export class Mapa {
   }
 
   // ---- Camera
+  // The opening view, framed in the part of the map that the AI window leaves free.
+  encuadrarInicio() {
+    const hueco = this.huecoDerecha?.() ?? 0;
+    this.map.fitBounds(this.inicio, { padding: { top: 24, right: 24 + hueco, bottom: 24, left: 24 }, duration: 0 });
+  }
+
   // While the detail card is open (bottom left of the map) the framing leaves that corner free,
   // so the road or the route being shown never ends up under the card.
   // The floating AI window covers the right side of the map: `huecoDerecha()` says how many pixels.

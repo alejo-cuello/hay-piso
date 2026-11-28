@@ -2,14 +2,14 @@
 // map can take the room. Only the drawing changes: the engine, the clock, the phones and the AI keep
 // working while a block is folded, and never know it is.
 //
-// - Everything starts closed, except the AI window.
+// - The left column (phones) starts open. Everything else starts closed.
 // - The phones column folds into a narrow strip that counts what arrived meanwhile.
-// - The AI is a floating window that starts open. Closed, it leaves a floating button that calls for
-//   attention and counts the unread messages.
+// - The AI is a floating window that starts closed, behind a floating button that calls for attention
+//   and counts the unread messages.
 // - When the AI waits for an answer that lives in a closed block (approve the plan, the truck driver's
 //   buttons), that block opens by itself.
-// - What each viewer opens with a click is remembered in this browser. The AI window always starts
-//   open and the road card always starts closed.
+// - The phones, the week strip, the AI window and the road card start every load in their default
+//   state. For the other small blocks, what the viewer opens with a click is remembered in this browser.
 
 const GUARDADO = 'hay-piso.abiertos';
 const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>';
@@ -41,17 +41,16 @@ export class Desplegables {
     // pide(): the block holds an answer the AI is waiting for. padre: block that has to unfold with it.
     // redibuja: the block rewrites its contents, so the button is put back each time.
     const definiciones = [
-      { clave: 'barra', nombre: 'la barra de arriba', sentido: 'arriba' },
       {
-        clave: 'chats', nombre: 'los teléfonos', sentido: 'izquierda', lugar: (el) => ({ padre: $('.chats-titulo', el) }),
+        clave: 'chats', nombre: 'los teléfonos', sentido: 'izquierda', recordar: false, abierto: true, lugar: (el) => ({ padre: $('.chats-titulo', el) }),
         riel: 'WhatsApp simulado · la IA escribe sola', contar: mensajesChats, observar: [camionero, productor],
       },
-      { clave: 'camioneros', nombre: 'el teléfono de los camioneros', sentido: 'arriba', padre: 'chats', pide: () => !!$('.wa-respuestas', camionero), observar: [camionero] },
-      { clave: 'productores', nombre: 'el teléfono de los productores', sentido: 'arriba', padre: 'chats', pide: () => !!$('.wa-respuestas', productor), observar: [productor] },
-      { clave: 'franja', nombre: 'la franja de la semana', sentido: 'abajo', lugar: (el) => ({ padre: $('.franja-lado', el), antes: $('.franja-dias', el) }), etiqueta: 'Hoy y los días siguientes: lluvia y color de los caminos' },
+      { clave: 'camioneros', nombre: 'el teléfono de los camioneros', sentido: 'arriba', recordar: false, abierto: true, padre: 'chats', pide: () => !!$('.wa-respuestas', camionero), observar: [camionero] },
+      { clave: 'productores', nombre: 'el teléfono de los productores', sentido: 'arriba', recordar: false, abierto: true, padre: 'chats', pide: () => !!$('.wa-respuestas', productor), observar: [productor] },
+      { clave: 'franja', nombre: 'la franja de la semana', sentido: 'abajo', recordar: false, lugar: (el) => ({ padre: $('.franja-lado', el), antes: $('.franja-dias', el) }), etiqueta: 'Hoy y los días siguientes: lluvia y color de los caminos' },
       {
         clave: 'ia', nombre: 'el chat de Silo', lugar: (el) => ({ padre: $('header', el) }),
-        flotante: 'Silo', recordar: false, abierto: true, contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
+        flotante: 'Gestión', recordar: false, contar: () => mensajesIA.querySelectorAll('.msg-ia').length, pide: () => !!$('.botones', mensajesIA), observar: [mensajesIA],
       },
       { clave: 'momento', nombre: 'el cartel del momento', sentido: 'derecha', chico: true, redibuja: true },
       { clave: 'rutas', nombre: 'la referencia de las rutas', sentido: 'derecha', chico: true, etiqueta: 'Rutas' },
@@ -75,7 +74,8 @@ export class Desplegables {
 
     // Escape closes the floating AI window.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !this.plegado('ia')) this.fijar('ia', true);
+      // With a modal window open, Escape is for that window only.
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]') && !this.plegado('ia')) this.fijar('ia', true);
     });
   }
 
@@ -156,7 +156,7 @@ export class Desplegables {
       b.riel = document.createElement('button');
       b.riel.type = 'button';
       b.riel.className = 'flotante-ia';
-      b.riel.innerHTML = `<span class="flotante-icono">${CHISPA}</span><span class="flotante-texto"><b></b><small>Preguntale o mirá sus avisos</small></span><span class="riel-aviso" hidden></span>`;
+      b.riel.innerHTML = `<span class="flotante-icono">${CHISPA}</span><b class="flotante-texto"></b><span class="riel-aviso" hidden></span>`;
       b.riel.querySelector('b').textContent = d.flotante;
       b.riel.addEventListener('click', () => this.fijar(b.clave, false));
       b.aviso = b.riel.querySelector('.riel-aviso');
@@ -180,7 +180,8 @@ export class Desplegables {
     const n = total - b.base;
     b.aviso.hidden = !n;
     b.aviso.textContent = n;
-    const abrir = `${b.flotante ? 'Abrir' : 'Desplegar'} ${b.nombre}`;
+    // The floating button's name starts with the word it shows, then says what it opens.
+    const abrir = b.flotante ? `${b.flotante}: abrir ${b.nombre}` : `Desplegar ${b.nombre}`;
     b.riel.title = n ? `${abrir} · ${n} ${n === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : abrir;
     b.riel.setAttribute('aria-label', b.riel.title);
     b.riel.classList.toggle('con-aviso', n > 0);
