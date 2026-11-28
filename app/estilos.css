@@ -44,7 +44,12 @@ p:last-child { margin-bottom: 0; }
   display: flex; align-items: center; gap: 18px; padding: 8px 14px;
   background: var(--panel); border-bottom: 1px solid var(--borde); flex: none;
 }
-.marca { display: flex; align-items: center; gap: 10px; flex: none; white-space: nowrap; }
+/* Icon beside the name: 1.5 times the 20px of the name, 0.35 times apart (design-system/icono). */
+.marca { display: flex; align-items: center; gap: 7px; flex: none; white-space: nowrap; }
+.marca-icono { width: 30px; height: 30px; flex: none; }
+/* Loading screen: same proportions for the 44px name. */
+.marca--grande { gap: 15px; }
+.marca--grande .marca-icono { width: 66px; height: 66px; }
 
 .reloj { display: grid; justify-items: start; gap: 3px; }
 /* Day and time share their own box inside the demo container. */
@@ -520,20 +525,16 @@ body.con-satelite .creditos { color: #e8eef8; text-shadow: 0 0 3px #000, 0 0 3px
 .flotante-ia::after { animation-delay: 1.1s; }
 .flotante-ia:hover { filter: brightness(1.1); }
 .flotante-ia:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.flotante-icono { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: #04150d; color: #5df0b4; flex: none; }
-.flotante-icono svg { width: 13px; height: 13px; fill: currentColor; animation: destello-ia 3s ease-in-out infinite; }
+.flotante-icono, .flotante-icono img { display: block; width: 21px; height: 21px; flex: none; }
 .flotante-texto { font-size: 16px; line-height: 1.2; }
 .flotante-ia .riel-aviso {
   position: absolute; top: -9px; right: -5px; min-width: 25px; height: 25px; font-size: 13px;
   background: var(--rojo); color: #fff; border: 2px solid #fff;
 }
 .flotante-ia .riel-aviso[hidden] { display: none; }
-.flotante-ia.con-aviso .flotante-icono { animation: sacudir-ia 2.4s ease-in-out infinite; }
 body:not(.plegado-ia) .flotante-ia { display: none; }
 @keyframes flotar-ia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes onda-ia { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
-@keyframes destello-ia { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.15) rotate(18deg); } }
-@keyframes sacudir-ia { 0%, 70%, 100% { transform: rotate(0deg); } 74%, 82%, 90% { transform: rotate(-16deg); } 78%, 86% { transform: rotate(16deg); } }
 
 /* ---- Demo: red floating button above "Gestión" (or above the AI window) and the box it opens in the header */
 .flotante-demo {
@@ -630,5 +631,5 @@ body:not(.plegado-ia) .flotante-demo { bottom: calc(16px + min(680px, 100% - 170
   .maplibregl-ctrl-bottom-right .maplibregl-ctrl { float: left; margin-left: 10px; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flotante-ia, .flotante-ia::before, .flotante-ia::after, .flotante-ia .flotante-icono, .flotante-ia svg, .flotante-ia .riel-aviso { animation: none; }
+  .flotante-ia, .flotante-ia::before, .flotante-ia::after, .flotante-ia .riel-aviso { animation: none; }
 }

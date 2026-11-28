@@ -14,7 +14,8 @@
 const GUARDADO = 'hay-piso.abiertos';
 const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>';
 const CRUZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>';
-const CHISPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
+// Brand icon in its "ficha" version: the one the design system gives for backgrounds that are not dark.
+const MARCA = '<img src="design-system/icono/icono-ficha.svg" alt="">';
 const $ = (s, raiz = document) => raiz.querySelector(s);
 
 function leerGuardado() {
@@ -156,7 +157,7 @@ export class Desplegables {
       b.riel = document.createElement('button');
       b.riel.type = 'button';
       b.riel.className = 'flotante-ia';
-      b.riel.innerHTML = `<span class="flotante-icono">${CHISPA}</span><b class="flotante-texto"></b><span class="riel-aviso" hidden></span>`;
+      b.riel.innerHTML = `<span class="flotante-icono">${MARCA}</span><b class="flotante-texto"></b><span class="riel-aviso" hidden></span>`;
       b.riel.querySelector('b').textContent = d.flotante;
       b.riel.addEventListener('click', () => this.fijar(b.clave, false));
       b.aviso = b.riel.querySelector('.riel-aviso');

@@ -6,7 +6,7 @@ Proyecto destinado al Aleph hackatón.
 
 La demo simula la semana del jueves 28 de agosto al jueves 4 de septiembre de 2025 (192 horas) en 30 km alrededor de Arteaga, Santa Fe, con el temporal real del 30 y 31 de agosto. Un motor de reglas fijas calcula hora por hora el color de cada tramo de camino (verde, amarillo o rojo), las rutas y el plan. Una IA trabaja sobre ese estado: avisa antes de que se lo pidan, cambia el plan cuando se lo piden, mueve la cámara del mapa y redacta los mensajes. El modelo de lenguaje nunca calcula un color, una ruta ni una prioridad: los lee del motor.
 
-El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca con su icono; el resto de las etapas está en `propuesta-sistema-de-diseno.md`.
+El aspecto sigue el sistema de diseño de `app/design-system/`. Por ahora están aplicadas la base (colores y tipografías) y la marca, con su icono en la pantalla de carga, en el encabezado, en el botón "Gestión" y en la pestaña; el resto de las etapas está en `propuesta-sistema-de-diseno.md`.
 
 ## Cómo correrla
 
