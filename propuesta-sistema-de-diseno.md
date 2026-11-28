@@ -1,6 +1,6 @@
 # Propuesta: aplicar el sistema de diseño sin deshacer los cambios
 
-Estado: aceptada con las recomendaciones. Etapas 1 y 2 en curso en la rama `sistema-de-diseno`.
+Estado: aceptada con las recomendaciones. Etapas 1 y 2 aplicadas en la rama `sistema-de-diseno`; faltan de la 3 a la 7.
 
 ## Por qué
 

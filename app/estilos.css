@@ -35,9 +35,8 @@ p:last-child { margin-bottom: 0; }
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
   background: var(--fondo); transition: opacity 0.4s;
 }
-#carga div { text-align: center; display: grid; gap: 6px; }
-#carga b { font-size: 34px; letter-spacing: -0.02em; }
-#carga span { color: var(--tenue); }
+#carga > div { text-align: center; display: grid; justify-items: center; gap: var(--espacio-4); }
+#carga > div > span { color: var(--tenue); }
 #carga.listo { opacity: 0; pointer-events: none; }
 
 /* ---- Top bar */
@@ -46,13 +45,6 @@ p:last-child { margin-bottom: 0; }
   background: var(--panel); border-bottom: 1px solid var(--borde); flex: none;
 }
 .marca { display: flex; align-items: center; gap: 10px; flex: none; white-space: nowrap; }
-.marca b { font-size: 19px; letter-spacing: -0.02em; display: block; line-height: 1.1; }
-.marca small { color: var(--tenue); font-size: 11.5px; }
-.luces { display: grid; gap: 3px; padding: 5px; border-radius: 8px; background: var(--hundido); }
-.luces i { width: 9px; height: 9px; border-radius: 50%; display: block; }
-.luces i:nth-child(1) { background: var(--rojo); }
-.luces i:nth-child(2) { background: var(--amarillo); }
-.luces i:nth-child(3) { background: var(--verde); }
 
 .reloj { display: grid; justify-items: start; gap: 3px; }
 /* Day and time share their own box inside the demo container. */
@@ -444,9 +436,6 @@ body.plegado-productores { --fila-productores: auto; }
 
 /* Top bar: one thin line with the name, the demo box when asked for and the Balance button. */
 .barra { padding-top: 4px; padding-bottom: 4px; gap: 14px; }
-.barra .marca small { display: none; }
-.barra .luces { grid-auto-flow: column; }
-.barra .marca b { font-size: 15px; }
 
 /* Week strip. */
 body.plegado-franja { --fila-franja: 36px; }
